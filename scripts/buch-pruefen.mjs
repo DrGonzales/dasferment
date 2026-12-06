@@ -76,6 +76,38 @@ function statServer() {
 	});
 }
 
+/**
+ * Paged.js misst die Höhe jedes Elements vor dem Umbruch. Ein verzögert geladenes
+ * Bild hat dann noch keine Höhe und der Umbruch kommt nicht voran; die Markdown-
+ * Bilder der Chronik tragen `loading="lazy"`. Wie beim PDF-Bau werden deshalb alle
+ * Bilder auf sofortiges Laden gestellt und abgewartet.
+ */
+async function bilderLaden(seite) {
+	return seite.evaluate(async () => {
+		const bilder = [...document.images];
+
+		for (const bild of bilder) {
+			bild.loading = 'eager';
+			if (!bild.complete && bild.getAttribute('src')) {
+				bild.setAttribute('src', bild.getAttribute('src'));
+			}
+		}
+
+		await Promise.all(
+			bilder.map((bild) =>
+				bild.complete
+					? undefined
+					: new Promise((fertig) => {
+							bild.addEventListener('load', fertig, { once: true });
+							bild.addEventListener('error', fertig, { once: true });
+						}),
+			),
+		);
+
+		return bilder.length;
+	});
+}
+
 /** Misst den fertigen Umbruch im Browser. */
 async function pruefeUmbruch() {
 	const server = statServer();
@@ -94,6 +126,7 @@ async function pruefeUmbruch() {
 		await seite.goto(url, { waitUntil: 'networkidle0' });
 		await seite.evaluate(() => document.fonts.ready);
 		await seite.addScriptTag({ path: polyfill });
+		await bilderLaden(seite);
 		await seite.evaluate(async () => {
 			await window.PagedPolyfill.preview();
 		});

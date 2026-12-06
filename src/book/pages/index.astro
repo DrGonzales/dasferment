@@ -7,6 +7,8 @@ import {
 	BOOK_TITLE,
 	bookRegister,
 	bookSections,
+	chronikAnchor,
+	chronikTeilAnchor,
 	contentsAnchor,
 	figurenAnchor,
 	groupAnchor,
@@ -20,11 +22,12 @@ import {
 	chapters as chapterConfigs,
 	descriptionParagraphs,
 } from '../../lib/chapters';
+import { hasChronik, loadChronik, type Chronik } from '../../lib/chronik';
 import { FIGUREN } from '../../lib/figuren';
 import { codexListe, codexText } from '../../lib/infos';
 import { imageForRecipe } from '../../lib/pageImages';
 import { recipeImageAlt } from '../../lib/recipes';
-import { assignPortraits } from '../../lib/smallActors';
+import { assignPortraits, smallActorImage } from '../../lib/smallActors';
 import { hyphenate } from '../hyphenate';
 import '../styles/book.css';
 
@@ -37,6 +40,11 @@ const ADVISOR_IMAGE_WIDTH = 224;
 const PORTRAIT_IMAGE_WIDTH = 224;
 const FIGUREN_IMAGE_WIDTH = 384;
 const IMAGE_QUALITY = 80;
+
+// Die Chronik begleitet ihre Zeitalter mit den Motiven 7, 8 und 9 – dieselben
+// Kleinmotive wie auf der Wissensseite, in der Reihenfolge der Zeitalter.
+const CHRONIK_MOTIV_NUMMER = 7;
+const CHRONIK_MOTIV_WIDTH = 192;
 
 const sections = bookSections(chapterConfigs);
 const register = bookRegister(sections.flatMap((section) => section.recipes));
@@ -87,9 +95,31 @@ function renderImage(
 	return promise;
 }
 
+// Die Chronik wird wie das Wissen am Kapitelende gesetzt: Opener, Einleitung,
+// Zeitalter, Nachwort. Fehlt sie für ein Kapitel, bleibt das Kapitel unverändert.
+async function chronikFuer(section: (typeof sections)[number]) {
+	if (!hasChronik(section.config.slug)) return undefined;
+
+	const chronik = await loadChronik(section.config.slug);
+	if (!chronik) throw new Error(`Chronik fehlt: ${section.config.slug}`);
+
+	const motive = await Promise.all(
+		chronik.kapitel.map(async (teil, index) => {
+			const motiv = smallActorImage(
+				String(CHRONIK_MOTIV_NUMMER + index),
+				section.config.slug,
+			);
+			return motiv ? await renderImage(motiv, CHRONIK_MOTIV_WIDTH, 'png') : undefined;
+		}),
+	);
+
+	return { ...chronik, anchor: chronikAnchor(section.config.slug), motive };
+}
+
 const renderedSections = await Promise.all(
 	sections.map(async (section) => ({
 		...section,
+		chronik: await chronikFuer(section),
 		image: section.config.image
 			? await renderImage(section.config.image, CHAPTER_IMAGE_WIDTH)
 			: undefined,
@@ -150,6 +180,25 @@ const contents = [
 			label: gruppe.label,
 			indent: 1,
 		})),
+		...(section.chronik
+			? [
+					{ ref: section.chronik.anchor, label: 'Chronik', indent: 1 },
+					...section.chronik.kapitel.map((teil) => ({
+						ref: chronikTeilAnchor(section.config.slug, teil.datei),
+						label: teil.titel,
+						indent: 2,
+					})),
+					...(section.chronik.nachwort
+						? [
+								{
+									ref: chronikTeilAnchor(section.config.slug, 'nachwort'),
+									label: section.chronik.nachwort.titel,
+									indent: 2,
+								},
+							]
+						: []),
+				]
+			: []),
 	]),
 	{ ref: registerAnchor(), label: 'Register der Rezepte', indent: 0 },
 ];
@@ -197,7 +246,7 @@ const contents = [
 						<li>
 							<span
 								class="toc-list__label"
-								style={entry.indent === 1 ? 'padding-left: 4mm' : undefined}
+								style={entry.indent ? `padding-left: ${entry.indent * 4}mm` : undefined}
 							>
 								{entry.label}
 							</span>
@@ -265,6 +314,10 @@ const contents = [
 		{
 			renderedSections.map((section) => {
 				const kapitelRef = section.anchor;
+				const chronik = section.chronik;
+				const ChronikEinleitung = chronik?.einleitung;
+				const ChronikNachwort = chronik?.nachwort?.Content;
+				const nachwortRef = chronikTeilAnchor(section.config.slug, 'nachwort');
 				return (
 					<Fragment>
 						<section
@@ -490,6 +543,77 @@ const contents = [
 								</section>
 							);
 						})}
+
+						{chronik && ChronikEinleitung && (
+							<section class="chronik" data-book-ref={chronik.anchor}>
+								<header class="chronik__kopf" id={chronik.anchor}>
+									<p class="chronik__kicker kicker">Chronik</p>
+									<h1
+										class="chronik__titel"
+										data-outline
+										data-outline-ref={chronik.anchor}
+									>
+										{hyphenate(chronik.titel)}
+									</h1>
+									<p class="chronik__ornament" aria-hidden="true">❦</p>
+								</header>
+
+								<div class="chronik__text chronik__text--einleitung">
+									<ChronikEinleitung />
+								</div>
+
+								{chronik.kapitel.map((teil, index) => {
+									const Zeitalter = teil.Content;
+									const motiv = chronik.motive[index];
+									const teilRef = chronikTeilAnchor(section.config.slug, teil.datei);
+
+									return (
+										<article class="chronik__zeitalter" id={teilRef} data-book-ref={teilRef}>
+											{motiv && (
+												<figure class="chronik__motiv">
+													<img
+														src={motiv.src}
+														width={motiv.width}
+														height={motiv.height}
+														alt=""
+														aria-hidden="true"
+													/>
+												</figure>
+											)}
+											<h2
+												class="chronik__zeitalter-titel"
+												data-outline
+												data-outline-ref={teilRef}
+											>
+												{hyphenate(teil.titel)}
+											</h2>
+											<div class="chronik__text">
+												<Zeitalter />
+											</div>
+										</article>
+									);
+								})}
+
+								{chronik.nachwort && ChronikNachwort && (
+									<article
+										class="chronik__zeitalter chronik__nachwort"
+										id={nachwortRef}
+										data-book-ref={nachwortRef}
+									>
+										<h2
+											class="chronik__zeitalter-titel"
+											data-outline
+											data-outline-ref={nachwortRef}
+										>
+											{hyphenate(chronik.nachwort.titel)}
+										</h2>
+										<div class="chronik__text">
+											<ChronikNachwort />
+										</div>
+									</article>
+								)}
+							</section>
+						)}
 					</Fragment>
 				);
 			})

@@ -100,12 +100,32 @@ function alsXhtml(html) {
 	const ohneDeklaration = html.replace(/^<\?xml[^?]*\?>\s*/, '');
 	const dokument = parseDocument(ohneDeklaration, { decodeEntities: true });
 
-	return `<?xml version="1.0" encoding="utf-8"?>\n${render(dokument, {
+	return `<?xml version="1.0" encoding="utf-8"?>\n${render(ohneLadeattribute(dokument), {
 		xmlMode: true,
 		selfClosingTags: true,
 		decodeEntities: true,
 		encodeEntities: 'utf8',
 	})}\n`;
+}
+
+/**
+ * Astro schreibt an optimierte Bilder `loading` und `decoding`. Beide Attribute
+ * steuern das Laden im Browser und gehören nicht in ein Blatt, das ein Lesegerät
+ * selbst lädt; die XHTML-Definition des EPUB kennt sie nicht, und epubcheck meldet
+ * sie als Fehler. Die Markdown-Bilder der Chronik bringen sie mit, weil sie über
+ * die Bildaufbereitung von Astro laufen.
+ */
+function ohneLadeattribute(knoten) {
+	for (const kind of knoten.children ?? []) {
+		if (kind.name === 'img' && kind.attribs) {
+			delete kind.attribs.loading;
+			delete kind.attribs.decoding;
+		}
+
+		ohneLadeattribute(kind);
+	}
+
+	return knoten;
 }
 
 /**

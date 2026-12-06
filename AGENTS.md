@@ -1,6 +1,6 @@
 # Das Ferment — Projektregeln für Agenten
 
-Statische Rezeptwebsite mit Astro. Inhalte kommen vollständig aus den JSON-Dateien der Kapitel in `src/data/`, es gibt kein clientseitiges JavaScript und keine UI-Frameworks.
+Statische Rezeptwebsite mit Astro. Rezepte und Wissen kommen aus den JSON-Dateien der Kapitel in `src/data/`; die Chronik liegt als Markdown daneben. Es gibt kein clientseitiges JavaScript und keine UI-Frameworks.
 
 Diese Datei ist die einzige Quelle für Projektregeln. Detailwissen, das hier nicht steht, gehört hierher und nicht in eine Agent-Datei.
 
@@ -57,13 +57,13 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 | Befehl | Wirkung |
 | --- | --- |
 | `npm run dev` | `astro dev --host 0.0.0.0` |
-| `npm run build` | statischer Build nach `dist/`, aktuell 194 Seiten |
+| `npm run build` | statischer Build nach `dist/`, aktuell 195 Seiten |
 | `npm run preview` | Build lokal ansehen |
 | `npx astro build` | Build ohne npm-Skript, wenn `npm` nicht verfügbar ist |
-| `npm run build:book` | Buch-Build nach `dist-book/`, eine Seite, aktuell 174 Druckseiten |
+| `npm run build:book` | Buch-Build nach `dist-book/`, eine Seite, aktuell 192 Druckseiten |
 | `npm run make:pdf` | Buch-Build plus `dist-book/das-ferment.pdf` |
 | `npm run check:book` | prüft den fertigen Umbruch im Browser und das PDF, siehe `scripts/buch-pruefen.mjs` |
-| `npm run build:epub` | EPUB-Build nach `dist-epub/`, 104 Blätter als `.xhtml` |
+| `npm run build:epub` | EPUB-Build nach `dist-epub/`, 109 Blätter als `.xhtml` |
 | `npm run make:epub` | EPUB-Build plus `dist-epub/das-ferment.epub` |
 | `npm run check:epub` | prüft das fertige Archiv und ruft epubcheck auf, siehe `scripts/epub-pruefen.mjs` |
 | `npm run check` | Website, Buch, PDF, Buchprüfung, EPUB und EPUB-Prüfung in einem Durchlauf |
@@ -94,19 +94,23 @@ das apt-Paket `google-chrome-stable` nachzieht und dafür das Google-Repository 
 ```text
 src/
 ├── components/        Header.astro, Footer.astro, ChapterNav.astro, RecipeCard.astro, SeoHead.astro, Analytics.astro, SkipLink.astro
-├── data/              Kapitel.json, Einstiegsseiten.json, lactation/ und gingerbug/ mit je Kapitel.json, Rezepten und Wissen
-├── lib/               chapters.ts, recipes.ts, infos.ts, landingPages.ts, pageImages.ts, actorImages.ts, smallActors.ts, categoryImages.ts, social.ts, seo.ts, book.ts, epub.ts, figuren.ts
-├── pages/             index, kapitel (mit wissen/[info].astro), kategorien, saison, rezepte (alt-Kompat-Links), buch, ueber-diese-seite, kontakt, datenschutz, impressum, 404.astro, robots.txt.ts
-├── pic/               pages/ (Rezeptillustrationen), actors/<kapitel>/ (Ratschlag-Portraits), smallactors/<kapitel>/ (Wissensseite), chapters/ (Kapitelbilder), categories/ (Kategorieseite), cover/ (Einband), icons/ (Download-Symbole)
+├── content.config.ts  reicht die Collection `chronik` aus lib/chronikCollection.ts weiter
+├── data/              Kapitel.json, Einstiegsseiten.json, lactation/ und gingerbug/ mit je Kapitel.json, Rezepten, Wissen und Chronik-Markdown (history/)
+├── lib/               chapters.ts, recipes.ts, infos.ts, chronik.ts, chronikCollection.ts, landingPages.ts, pageImages.ts, actorImages.ts, smallActors.ts, categoryImages.ts, social.ts, seo.ts, book.ts, epub.ts, figuren.ts
+├── pages/             index, kapitel (mit wissen/[info].astro und chronik/), kategorien, saison, rezepte (alt-Kompat-Links), buch, ueber-diese-seite, kontakt, datenschutz, impressum, 404.astro, robots.txt.ts
+├── pic/               pages/ (Rezeptillustrationen), actors/<kapitel>/ (Ratschlag-Portraits), smallactors/<kapitel>/ (Wissensseite und Chronik), chronic/<kapitel>/ (Chronik-Illustrationen), chapters/ (Kapitelbilder), categories/ (Kategorieseite), cover/ (Einband), icons/ (Download-Symbole)
 ├── styles/            global.css
 ├── book/              nur Buchausgabe, siehe Abschnitt Buchdruck
 │   ├── fonts/         EB Garamond und Cinzel als TTF, dazu OFL-Lizenzen
+│   ├── content.config.ts  meldet die Chronik-Collection für diesen Build an
 │   ├── pages/index.astro
 │   ├── styles/book.css
 │   └── hyphenate.ts   Silbentrennung zur Build-Zeit
 └── epub/              nur EPUB-Ausgabe, siehe Abschnitt EPUB
-    ├── components/    Rahmen, Titelblatt, Vorwort, Gestalten, Wissen, Rezept, Register
+    ├── components/    Rahmen, Titelblatt, Vorwort, Gestalten, Wissen, Rezept, Chronik, Register
     ├── pages/         [slug].xhtml.ts (ein Blatt je Datei), epub-manifest.json.ts
+    ├── content.config.ts  meldet die Chronik-Collection für diesen Build an
+    ├── bilddienst.mjs   Bildaufbereitung ohne WebP, siehe Abschnitt EPUB
     └── styles/epub.css  eigenes Stylesheet, das vom Web niemals geladen wird
 ```
 
@@ -114,13 +118,15 @@ src/
 
 ## Architektur
 
-Verwendet werden Astro, TypeScript (`astro/tsconfigs/strict`), HTML, CSS, JSON. Dazu eine Build-Integration, `@astrojs/sitemap`, die ausschließlich die Sitemap-Dateien schreibt. Sonst nichts.
+Verwendet werden Astro, TypeScript (`astro/tsconfigs/strict`), HTML, CSS, JSON und Markdown für die Chronik. Dazu eine Build-Integration, `@astrojs/sitemap`, die ausschließlich die Sitemap-Dateien schreibt. Sonst nichts.
 
-Die JSON-Dateien der Kapitel sind Single Source of Truth:
+Die JSON-Dateien der Kapitel sind die Single Source of Truth für Rezepte und Wissen:
 
 * `src/data/Kapitel.json` — Reihenfolge der Kapitel über ihre Manifestpfade und `stand`, das feste Änderungsdatum der Inhalte
 * `src/data/<kapitel>/Kapitel.json` — Titel, Beschreibung, Dateien für Rezepte und Wissen, Bildpfade
 * `src/data/<kapitel>/…` — 55 Rezepte und 42 Wissenseinträge in drei Kapiteln
+
+Einzige Ausnahme sind die Chronik-Texte. Sie liegen als Markdown unter `src/data/<kapitel>/history/`, werden von der Collection `chronik` geladen und von `src/lib/chronik.ts` zu Reihenfolge und Ankern zusammengesetzt. Alle drei Ausgaben lesen sie. Die Collection steht einmal in `src/lib/chronikCollection.ts`; `src/content.config.ts`, `src/book/content.config.ts` und `src/epub/content.config.ts` reichen sie nur weiter, weil Astro die Content-Konfiguration in `srcDir` sucht. Ein neues Chronik-Kapitel braucht `history.md` mit den Teilen in `kapitel` und optional `nachwort.md`.
 
 Regeln:
 
@@ -143,6 +149,7 @@ Regeln:
 | Einstiegsseiten | `/kategorien/ginger-bug/`, `/kategorien/kimchi/`, `/kategorien/sauerkraut/`, `/saison/herbst-winter/` |
 | Saison | `/saison/<saison>/` aus `src/pages/saison/[saison].astro`, ohne eigene Indexseite |
 | Wissen | `/kapitel/<kapitel>/wissen/`, `/kapitel/<kapitel>/wissen/<info>/` |
+| Chronik | `/kapitel/<kapitel>/chronik/`, nur für Kapitel mit Chronik |
 | Buch | `/buch/` |
 | Über diese Seite | `/ueber-diese-seite/` |
 | Kontakt | `/kontakt/` |
@@ -156,7 +163,7 @@ Die Site liegt unter `base: /dasferment` auf GitHub Pages. Konsequenzen:
 * Jeder interne Link wird über `import.meta.env.BASE_URL` gebildet, niemals als hartkodierter absoluter Pfad.
 * Die Sitemap schreibt `@astrojs/sitemap` in `astro.config.mjs`, nicht `src/pages/`. Deshalb braucht eine neue öffentliche Seite dort keinen Eintrag.
 * `robots.txt` entsteht als Route aus `src/pages/robots.txt.ts`, nicht als Datei in `public/`. Eine Datei `public/robots.txt` überschattet die Route still, der Build warnt und lässt sie aus.
-* Neue öffentliche Seite in `Header.astro` verlinken; rechtliche Seiten wie `/datenschutz/` gehören in den `Footer.astro`. Die Saison-Einstiegsseite ist bewusst die Ausnahme: sie bleibt aus der Hauptnavigation und wird über `/kategorien/` sowie die betroffenen Rezeptblätter verlinkt.
+* Neue öffentliche Seite in `Header.astro` verlinken; rechtliche Seiten wie `/datenschutz/` gehören in den `Footer.astro`. Die Saison-Einstiegsseite ist bewusst die Ausnahme: sie bleibt aus der Hauptnavigation und wird über `/kategorien/` sowie die betroffenen Rezeptblätter verlinkt. Kapitelinterne Seiten wie Wissen und Chronik verlinkt `ChapterNav.astro`, nicht die Hauptnavigation.
 
 ### Sitemap
 
@@ -324,6 +331,18 @@ Jeder Eintrag zeigt ein 128 × 128 großes Motiv aus `src/pic/smallactors/<kapit
 * Die Bilder sind rein illustrativ, deshalb `alt="" aria-hidden="true"`. Keine Motive beschreiben, die nicht belegt sind.
 * Layout: ab 40rem Float links mit Textumbruch, darunter eigener Block über dem Kicker, damit der Kicker auf dem Handy nicht gequetscht wird. `.knowledge-entry::after` hält den Float im Eintrag.
 
+## Chronik
+
+Die Chronik eines Kapitels ist ein langer Lesetext und liegt unter `/kapitel/<kapitel>/chronik/`. Die Route in `src/pages/kapitel/[chapter]/chronik/index.astro` entsteht nur für Kapitel mit `history.md`; `hasChronik()` entscheidet, `loadChronik()` in `src/lib/chronik.ts` rendert die Teile.
+
+* Quelle sind Markdown-Dateien unter `src/data/<kapitel>/history/`. `history.md` trägt Titel, Untertitel, Beschreibung und die Liste `kapitel` aus `{ titel, datei }`; Einleitung und Nachwort stehen im selben Blatt, die Zeitalter in den genannten Dateien. Eine fehlende Teil-Datei ist ein Build-Fehler, keine stille Lücke.
+* Aufbau wie die Wissensseite: Kopfzeile über die volle Breite, Text links, klebende Sprungmarken rechts, unter 960 px einspaltig mit der Übersicht über dem Text. Die Chronik nutzt die `knowledge-*`-Klassen, kein zweites Grid.
+* Überschriften: `<h1>` Chronik-Titel, `<h2>` je Zeitalter und für das Nachwort, `<h3>` Abschnitte, `<h4>` „Weiterforschen“. Gleichlautende Überschriften erhalten dateibezogene Anker (`weiterforschen-anfaenge`, `weiterforschen-laender-und-kulturen`, `weiterforschen-wissenschaft`); doppelte `id`-Attribute und tote Sprungmarken sind Fehler.
+* Jedes Zeitalter zeigt eines der Motive 7, 8 und 9 aus `src/pic/smallactors/<kapitel>/` als dekoratives Bild. Portraits von Connie und Katze stehen nicht im Kopfbereich.
+* Illustrationen im Markdown liegen unter `src/pic/chronic/<kapitel>/` und werden mit relativen Pfaden eingebunden. Astro optimiert sie; die Quellbilder sind auf 1024 px Breite begrenzt. Die Dateinamen sind ASCII und kleingeschrieben (`gaertopf.png`, `klosterstudium.png`), weil das EPUB sonst Umlaute und Leerzeichen in seinen Dateinamen meldet.
+* `<title>` ist `Chronik: <Chronik-Titel>` ohne Markenzusatz. Die Meta-Beschreibung kommt aus `beschreibung` im Frontmatter, nicht aus dem Kapitel.
+* Buch und EPUB setzen die Chronik hinter die Rezepte und das Wissen ihres Kapitels, in derselben Reihenfolge der Teile. Im Buch ist sie ein durchlaufender Lesetext mit eigenem Kopf und Einträgen in Inhalt und Lesezeichen; im EPUB bekommt jeder Teil ein eigenes Blatt. Details stehen in den Abschnitten „Buchdruck“ und „EPUB“.
+
 ## Design
 
 Mittelalterliches Kochbuch auf Pergament: Pergament, warme Naturfarben, dunkle Tinte, dezente florale Ornamente, historische Serifenschriften, Buchmalerei-inspiriert. Hochwertig und ruhig, keine moderne Fantasy-Game-Optik. Lesbarkeit hat Vorrang vor Dekoration.
@@ -354,7 +373,8 @@ Ein Konzept für die Erzeugung der Motive mit einem lokal betriebenen KI-Modell 
 | `src/pic/pages/` | 55 Rezeptillustrationen, referenziert über das Feld `picture` der Rezeptdaten | 1024 × 1536 | Rezeptbild, Karten, Social Card |
 | `src/pic/chapters/` | `lactation.png`, `gingerbug.png` | quadratisch | Kapitelblatt in Website, Buch und EPUB |
 | `src/pic/actors/<kapitel>/` | `connie.png`, `katze.png` je Kapitel | 1024 × 1536 | Portrait im Ratschlag |
-| `src/pic/smallactors/<kapitel>/` | 18 Motive, je Kapitel neun | 640 × 640 | Portrait auf der Wissensseite |
+| `src/pic/smallactors/<kapitel>/` | 18 Motive, je Kapitel neun | 640 × 640 | Portrait auf der Wissensseite, Motiv in der Chronik |
+| `src/pic/chronic/<kapitel>/` | Chronik-Illustrationen, referenziert aus dem Chronik-Markdown; Dateinamen ASCII und kleingeschrieben | 1024 × 512 | Chronik in Website, Buch und EPUB |
 | `src/pic/categories/` | 36 Dateien, eine je Kategorie-Slug; genutzt werden die 24 Kategorien ab `MIN_CATEGORY_RECIPES` | 1254 × 1254 | Kachel auf `/kategorien/` |
 | `src/pic/icons/` | `buch.png`, `pdf.png`, `epub.png` | 1254 × 1254, 1293 × 1217, 1254 × 1254 | Kopfbild und einziges Motiv der Download-Karten auf `/buch/` |
 | `src/pic/cover/` | `front.png`, `back.png` (Einband), `print.png` (Druckfassung) | 1055 × 1491, 1308 × 945 | Einband im EPUB |
@@ -371,6 +391,7 @@ Jedes `<Image>` mit `widths` braucht ein `sizes`, das die **gemessene** Layout-B
 * `quality` für die Buchmalerei liegt bei 74 (Karten) und 78 (Hero, Galerie). WebP bei q64 ist barely smaller als q72, darunter lohnt der Qualitätsverlust nicht.
 * Gemessen wird mit Puppeteer über `offsetWidth`, nicht über `getBoundingClientRect()` — die Hero-Folios sind rotiert und der Rect enthält die Drehung.
 * Der Hero des Rezeptblatts trägt `fetchpriority="high"`, weil er das LCP-Element ist.
+* Markdown-Bilder kennen kein `sizes`. Die globale Vorgabe `image.layout: 'constrained'` in `astro.config.mjs` erzeugt das `srcset`; die Quellbilder der Chronik sind deshalb auf 1024 px begrenzt. Bildkomponenten mit eigenen `widths`/`sizes` behalten ihre Werte.
 
 ### Verwandte Rezepte
 
@@ -445,6 +466,7 @@ Weitere Regeln:
 * `title` bleibt unter etwa 60 Zeichen, die Meta Description unter 155. Läuft ein Rezept-Titel darüber, entfällt der Markenzusatz `| Das Ferment`, weil die Marke ohnehin in `WebSite` steht.
 * Die Meta Description einer Rezeptseite ist `recipeDescription()`: sachlicher `titel`, danach die Kodex-Einleitung, am Wortende gekürzt. Ein eigenes Verfassen von Beschreibungen für Rezepte gibt es nicht.
 * Der sachliche `titel` ist die `<h1>` der Rezeptseite. Der `codex_titel` steht darunter als `.recipe-intro__codex-title` und behält die große Kodex-Typografie. Damit trägt die Überschrift den Suchbegriff, ohne die Gestaltung zu ändern. Buch und EPUB behalten ihre eigene Überschrift.
+* Die Chronik-Seite setzt `<title>` und `og:title` aus dem Chronik-Titel, nicht aus dem Kapiteltitel, und nimmt die Meta-Beschreibung aus `beschreibung` im Frontmatter. Der Markenzusatz entfällt, sobald der Titel dadurch über etwa 60 Zeichen wüchse.
 * Die Tags der Rezeptseite verlinken ihre Kategorieseiten über `categorySlug()`. Tags in `RecipeCard.astro` bleiben Text, weil die Karte von einem einzigen Anker umschlossen ist und ein zweiter Anker darin ungültiges HTML ergäbe.
 * Die Fehlerseite steht auf `noindex` und taucht nicht in der Sitemap auf. Die Sitemap-Integration schließt sie von selbst aus, weil sie kein Verzeichnis-Routenblatt ist; nach einem Build einmal nachsehen.
 
@@ -543,7 +565,7 @@ Diese Properties werden **nicht** erzeugt, weil die Datenquelle sie nicht hergib
 Das Rezeptbuch existiert als zweite Ausgabe: `astro.book.config.mjs` baut `src/book/` nach `dist-book/`, `scripts/make-pdf.mjs` rendert daraus mit Puppeteer und Paged.js das PDF. Der ausführliche Plan mit allen Entscheidungen, Messwerten und den Stolperfallen von Paged.js 0.4.3 liegt in `docs/buchdruck-plan.md`.
 
 * **Getrennte Ausgabe, gemeinsame Daten.** `src/data/` und `src/lib/` werden von beiden Ausgaben genutzt, `src/lib/book.ts` gehört zu beiden. Build, Layout-Hülle und Stylesheet sind getrennt.
-* Die Buchausgabe ändert **keine** der obigen Regeln. `global.css` bleibt das einzige Stylesheet der Website, `npm run build` bleibt bei 194 Seiten. Kein `@page`, kein Print-Stylesheet und keine Drucklogik gehören in die Website.
+* Die Buchausgabe ändert **keine** der obigen Regeln. `global.css` bleibt das einzige Stylesheet der Website, `npm run build` bleibt bei 195 Seiten. Kein `@page`, kein Print-Stylesheet und keine Drucklogik gehören in die Website.
 * Das PDF entsteht in einem Durchlauf. `make-pdf.mjs` schreibt Kolumnentitel, Inhaltsverzeichnis und Lesezeichen in das bereits umgebrochene DOM und ruft Paged.js nicht erneut auf.
 * Neue Rezepte oder Wissenseinträge brauchen im Buch nichts außer Daten: Reihenfolge, Anker, Kolumnentitel, Inhaltsverzeichnis und Register entstehen aus `src/lib/book.ts` und dem Template.
 * Geänderte Seitenzahlen sind normal. Nach jedem Umbruch neu bauen und die Seitenzahl im PDF prüfen, nicht im DOM.
@@ -552,7 +574,7 @@ Das Rezeptbuch existiert als zweite Ausgabe: `astro.book.config.mjs` baut `src/b
 ### Was im Buch gilt und auf der Website nicht
 
 * A5 mit 3 mm Beschnitt, `marks: crop`, Satzspiegel 117 × 180 mm, Seitenzahl außen, Kolumnentitel außen.
-* Reihenfolge: Titel, Inhalt, Vorwort, Gestalten, dann je Kapitel ein Kapitelblatt mit Beschreibung und Bild, gefolgt von den Rezepten und dem Wissen des Kapitels. Am Ende steht das Register.
+* Reihenfolge: Titel, Inhalt, Vorwort, Gestalten, dann je Kapitel ein Kapitelblatt mit Beschreibung und Bild, gefolgt von den Rezepten, dem Wissen und der Chronik des Kapitels. Am Ende steht das Register.
 * Die Gestalten Connie und Katze stehen im Buch nach dem Vorwort und auf der Website unter `/ueber-diese-seite/`. Beide Ausgaben lesen `FIGUREN` aus `src/lib/figuren.ts`, die Texte stehen nirgends im Template.
 * Ein Rezept je Blatt, innerhalb seines Kapitels nach `order` und JSON-Reihenfolge, Register der Rezepte am Ende, darin alphabetisch nach Zutat. Ohne Anzahl der Rezepte je Zutat, die Rezepte zweispaltig mit `codex_titel` und Seitenzahl.
 * Jedes Rezept ist ein Blatt: Das Bild steht auf der rechten Seite (Recto), der Rezepttext beginnt auf der Rückseite (Verso). Wird der Text länger als eine Seite, läuft er auf der nächsten Seite weiter; der Umbruch schiebt dann eine Leerseite dazwischen, damit das Bild des nächsten Rezepts wieder rechts steht.
@@ -564,7 +586,10 @@ Das Rezeptbuch existiert als zweite Ausgabe: `astro.book.config.mjs` baut `src/b
 * Typografie in `pt`, keine Media Queries, kein `vw`, keine Container Queries.
 * Kein Blocksatz. `body` steht auf `text-align: left`, und `html [data-align-last-split-element="justify"]` hält die von Paged.js gesetzte letzte Zeile auf `auto`, damit weder Fließtext noch geerbte Überschriften gedehnt werden.
 * Bilder mit Transparenz bleiben PNG. Als JPEG verliert sharp den transparenten Grund und füllt ihn schwarz. Das gilt für `smallactors/*`; `pages/*` und `actors/*` sind deckend und laufen als JPEG.
-* Alle Bilder über `astro:assets` mit `getImage` in fester Breite, keine Originale im PDF.
+* Alle Bilder über `astro:assets` mit `getImage` in fester Breite, keine Originale im PDF. Die Markdown-Bilder der Chronik laufen über die Bildaufbereitung von Astro und werden in Satzspiegelbreite gesetzt, nicht beschnitten.
+* Die Chronik steht als `.chronik` hinter dem Wissen ihres Kapitels: Kopf mit Titel, dann Einleitung, je Zeitalter ein `.chronik__zeitalter` mit Motiv und Überschrift, zuletzt das Nachwort. Jedes Zeitalter beginnt auf einer neuen Seite, ein erzwungenes Recto wäre hier nur eine Leerseite. Anker und Inhaltsverzeichnis entstehen aus `chronikAnchor()` und `chronikTeilAnchor()` in `src/lib/book.ts`.
+* **Bilder vor dem Umbruch laden.** Die Markdown-Bilder der Chronik tragen `loading="lazy"`. Paged.js misst ihre Höhe dann als null und der Umbruch dreht sich im Kreis, statt weiterzugehen. `make-pdf.mjs` und `buch-pruefen.mjs` stellen deshalb alle Bilder auf `eager` und warten ihr Laden ab, bevor `preview()` läuft.
+* **Keine Regel mit `:first-of-type` und `+` zugleich.** Paged.js 0.4.3 übersetzt beide in eigene Attribut-Regeln und entfernt die Regel dabei aus dem Stylesheet; stehen beide in einer Regel, bricht der Umbruch mit „item doesn't belong to list“ ab. Die Geschwister- und die Erstkind-Regel stehen deshalb getrennt, und statt `:first-of-type` steht `:first-child`.
 * Das Rezeptbild füllt die ganze Seite: 154 × 216 mm inklusive 3 mm Beschnitt, über Negativ-Margen der Recto-Ränder plus Beschnitt. `object-fit: cover` schneidet von der 2:3-Quelle oben und unten je rund 7,5 mm ab. `margin: 0` auf `.recipe-plate__frame` ist Pflicht, sonst schiebt der Standardrahmen des `<figure>` das Bild um 80 px schmaler.
 
 ## EPUB
@@ -573,8 +598,9 @@ Das Buch hat eine dritte Ausgabe: `astro.epub.config.mjs` baut `src/epub/` nach 
 
 * **Getrennte Ausgabe, gemeinsame Teileiste.** `src/lib/epub.ts` ist die einzige Quelle für Reihenfolge, Anker, Dateinamen und Titel. Aus ihr entstehen die Blätter im Build, das Inhaltsverzeichnis und die Spine. Website, Buch und EPUB lesen dieselben Daten.
 * **Ein Blatt je Datei.** `src/epub/pages/[slug].xhtml.ts` rendert über `experimental_AstroContainer` eine `.xhtml`-Datei je Eintrag der Teileiste. Die Kennung dagegen, `src/epub/pages/epub-manifest.json.ts`, schreibt die Teileiste als JSON, weil der Packer als reines Node-Skript kein TypeScript aus `src/lib/` importieren kann.
-* **Reihenfolge, wie im Buch.** Titel, Vorwort, Gestalten, dann je Kapitel ein eigenes Kapitelblatt, gefolgt von den Rezepten und dem Wissen des Kapitels. Am Ende steht das Register. Die Wissensgruppen haben keine eigene Datei, ihre Überschrift steht im Inhaltsverzeichnis und zeigt auf den ersten Eintrag der Gruppe, ebenso wie die Sprungmarken der Wissensseite nur vorhandene Anker nennen.
-* **Astro liefert kein XHTML.** Leere Elemente bleiben offen, und `alt=""` fällt weg. `make-epub.mjs` parst die Ausgabe mit `htmlparser2` als HTML und schreibt sie mit `dom-serializer` als XML (`xmlMode`, `selfClosingTags`, `encodeEntities: 'utf8'`). Das steht in `alsXhtml()`.
+* **Reihenfolge, wie im Buch.** Titel, Vorwort, Gestalten, dann je Kapitel ein eigenes Kapitelblatt, gefolgt von den Rezepten, dem Wissen und der Chronik des Kapitels. Am Ende steht das Register. Die Wissensgruppen haben keine eigene Datei, ihre Überschrift steht im Inhaltsverzeichnis und zeigt auf den ersten Eintrag der Gruppe, ebenso wie die Sprungmarken der Wissensseite nur vorhandene Anker nennen. Die Chronik hat je Teil ein Blatt: Einleitung, jedes Zeitalter, Nachwort. Jedes Blatt trägt die Chronik als `<h1>` und den Titel seines Teils als `<h2>`, weil die Markdown-Dateien mit `<h3>` beginnen und ein Sprung von `h1` auf `h3` die Ebenenfolge bräche.
+* **Astro liefert kein XHTML.** Leere Elemente bleiben offen, und `alt=""` fällt weg. `make-epub.mjs` parst die Ausgabe mit `htmlparser2` als HTML und schreibt sie mit `dom-serializer` als XML (`xmlMode`, `selfClosingTags`, `encodeEntities: 'utf8'`). Das steht in `alsXhtml()`. Dort fallen auch `loading` und `decoding` an Bildern weg: Astro setzt sie an Markdown-Bilder, die XHTML-Definition des EPUB kennt sie nicht und epubcheck meldet sie als Fehler.
+* **Kein WebP im Archiv.** WebP ist kein Kernformat eines EPUB. Markdown-Bilder nennen kein Format, und der Sharp-Dienst machte daraus WebP. `astro.epub.config.mjs` bindet deshalb `src/epub/bilddienst.mjs` ein, das ohne Formatangabe PNG zurückgibt. Ein `quality` für PNG scheidet aus: sharp quantisiert dann, und die Buchmalerei bekäme Streifen. Alle Bilder aus `src/epub/` rufen ihr Format selbst auf und laufen unverändert durch.
 * **Keine CSS-Variablen im Stylesheet.** epubcheck meldet `--name` als `CSS-008`, weil sein Parser nur CSS 2.1 kennt. Farben stehen deshalb als Wert an jeder Stelle. Das Stylesheet gehört keinem der beiden anderen Ausgaben.
 * **`getImage`-Pfade sind das Layout des Archivs.** Die Blätter liegen unter `EPUB/text/`, Assets unter `EPUB/assets/` und `EPUB/images/`, Schriften und Styles eine Ebene höher. Ordnernamen sind deshalb vertraglich zwischen `src/epub/` und `make-epub.mjs`. Ein Verweis, der nicht aufgeht, bedeutet einen Fehler in einer der beiden Seiten.
 * **Nur referenzierte Bilder wandern ins Archiv.** Der Build legt neben den bearbeiteten Bildern auch die unveränderten Originale aus `src/pic/` in `assets/`. `make-epub.mjs` sammelt deshalb die `../assets/`-Verweise aus den Blättern und nimmt genau diese Dateien. Was im Ordner liegt, zählt nicht.
@@ -594,7 +620,7 @@ Das Buch hat eine dritte Ausgabe: `astro.epub.config.mjs` baut `src/epub/` nach 
 
 ## Vor dem Abschluss prüfen
 
-1. `npm run build` läuft fehlerfrei durch, die Seitenzahl stimmt (aktuell 194).
+1. `npm run build` läuft fehlerfrei durch, die Seitenzahl stimmt (aktuell 195).
 2. Keine doppelten `id`-Attribute und keine toten Sprungmarken.
 3. Keine erfundenen Rezept- oder Kontaktangaben; alles stammt aus der Datenquelle.
 4. Neue Bilder laufen über `astro:assets` und haben Alt-Text beziehungsweise sind als dekorativ markiert.
@@ -605,7 +631,7 @@ Das Buch hat eine dritte Ausgabe: `astro.epub.config.mjs` baut `src/epub/` nach 
 9. Bei Änderungen an `src/data/`, `src/lib/epub.ts` oder `src/epub/` zusätzlich `npm run make:epub` und `npm run check:epub`. Das Skript prüft mimetype zuerst, Manifest gegen Archiv, doppelte `id`, tote Verweise, nicht referenzierte Bilder und Schriften ohne Stylesheet und ruft epubcheck darüber hinaus auf.
 10. Bei Änderungen an `Analytics.astro`, `SeoHead.astro` oder den Download-Links: `npm run build`, dann hat jede Seite genau ein Umami-Script-Tag, `dist-book/` und `dist-epub/` haben keins, die Download-Links tragen `data-umami-event`, und der Impressum-Abschnitt „Reichweitenmessung“ passt zur Messung.
 11. Neue oder geänderte Wissenseinträge: Sammelseite und Detailseiten bauen, `wissen`-Arrays der Rezepte stimmen, keine toten Verweise in „Mehr dazu" und „Passende Rezepte".
-12. Bei Änderungen an `astro.config.mjs` oder `src/data/Kapitel.json`: Sitemap prüfen — `<lastmod>` aus `stand`, `<image:image>` bei Rezepten, `/datenschutz/` und alle Wissensdetail-URLs enthalten, `/404.html` und alte `/rezepte/`-Weiterleitungen nicht.
+12. Bei Änderungen an `astro.config.mjs` oder `src/data/Kapitel.json`: Sitemap prüfen — `<lastmod>` aus `stand`, `<image:image>` bei Rezepten, `/datenschutz/`, alle Wissensdetail- und Chronik-URLs enthalten, `/404.html` und alte `/rezepte/`-Weiterleitungen nicht.
 13. Jede echte Seite hat genau ein `<h1>`, einen Skip-Link und ein `<main id="main">`; die Weiterleitungsblätter unter `/rezepte/` sind die Ausnahme.
 
 ## Skills und Commands

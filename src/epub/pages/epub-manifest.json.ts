@@ -1,9 +1,12 @@
 import { BOOK_SUBTITLE, BOOK_TITLE } from '../../lib/book';
 import { allRecipes as rezepte, chapters as chapterConfigs } from '../../lib/chapters';
+import { chronikKennzeichnungen } from '../../lib/chronik';
 import { epubGruppenKoepfe, epubRegister, epubTeile } from '../../lib/epub';
 import { FIGUREN } from '../../lib/figuren';
 
-const teile = epubTeile(chapterConfigs);
+// Die Chronik-Blätter stehen in der Teileiste, weil der Packer genau die Dateien
+// erwartet, die dieser Build schreibt. Ihre Titel kommen aus dem Frontmatter.
+const teile = epubTeile(chapterConfigs, await chronikKennzeichnungen());
 const rezeptSlugNachAnker = new Map(
 	teile.filter((teil) => teil.art === 'rezept').map((teil) => [teil.anker, teil.slug]),
 );

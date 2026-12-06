@@ -45,6 +45,20 @@ export function chapterAnchor(slug: string): string {
 	return `kapitel-${slug}`;
 }
 
+/**
+ * Anker der Chronik und ihrer Zeitalter. Die Druckfassung setzt die Chronik in eine
+ * einzige Datei, das EPUB braucht dieselben Kennungen als Dateinamen je Blatt. Über
+ * den Kapitelzusatz bleiben sie auch dann eindeutig, wenn zwei Kapitel dieselbe
+ * Teil-Datei führen.
+ */
+export function chronikAnchor(slug: string): string {
+	return `chronik-${slug}`;
+}
+
+export function chronikTeilAnchor(slug: string, datei: string): string {
+	return `chronik-${slug}-${datei}`;
+}
+
 export function registerAnchor(): string {
 	return 'register';
 }

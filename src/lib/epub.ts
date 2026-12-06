@@ -4,6 +4,8 @@ import {
 	bookRegister,
 	bookSections,
 	chapterAnchor,
+	chronikAnchor,
+	chronikTeilAnchor,
 	figurenAnchor,
 	infoAnchor,
 	prefaceAnchor,
@@ -13,6 +15,7 @@ import {
 	type BookSection,
 } from './book';
 import type { Chapter } from './chapters';
+import type { ChronikKennzeichnung } from './chronik';
 import type { Info, InfoGruppe } from './infos';
 import type { Recipe } from './recipes';
 
@@ -24,6 +27,7 @@ export type EpubArt =
 	| 'kapitel'
 	| 'wissen'
 	| 'rezept'
+	| 'chronik'
 	| 'register';
 
 interface EpubTeilBasis {
@@ -60,7 +64,21 @@ export interface EpubTeilRezept extends EpubTeilBasis {
 	kapitel: BookChapter;
 }
 
-export type EpubTeil = EpubTeilBlatt | EpubTeilKapitel | EpubTeilWissen | EpubTeilRezept;
+/**
+ * Ein Chronik-Blatt. `schnitt` sagt, welchen Teil des Markdowns das Blatt zeigt:
+ * die Einleitung der Hauptdatei, ein Zeitalter aus `kapitel` oder das Nachwort.
+ * Die Motive 7, 8 und 9 begleiten die Zeitalter in deren Reihenfolge.
+ */
+export interface EpubTeilChronik extends EpubTeilBasis {
+	art: 'chronik';
+	kapitelSlug: string;
+	schnitt:
+		| { art: 'einleitung'; motiv?: undefined }
+		| { art: 'zeitalter'; motiv: number; datei: string }
+		| { art: 'nachwort'; motiv?: undefined };
+}
+
+export type EpubTeil = EpubTeilBlatt | EpubTeilKapitel | EpubTeilWissen | EpubTeilRezept | EpubTeilChronik;
 
 /**
  * Ein Teil ist ein Eintrag der Lesefolge, die im Buch, im EPUB und im
@@ -69,11 +87,15 @@ export type EpubTeil = EpubTeilBlatt | EpubTeilKapitel | EpubTeilWissen | EpubTe
  * die Druckfassung schreibt alles in eine Datei und überlässt die Aufteilung
  * Paged.js.
  *
- * Jedes Kapitel beginnt mit einem eigenen Blatt, danach folgen seine Rezepte und
- * zuletzt sein Wissen. Reihenfolge, Anker und Titel kommen aus `book.ts` und den
- * Daten, damit keine Ausgabe eine eigene Sortierung erfindet.
+ * Jedes Kapitel beginnt mit einem eigenen Blatt, danach folgen seine Rezepte,
+ * sein Wissen und seine Chronik. Reihenfolge, Anker und Titel kommen aus `book.ts`
+ * und den Daten, damit keine Ausgabe eine eigene Sortierung erfindet.
  */
-export function epubTeile(chapters: Chapter[]): EpubTeil[] {
+export function epubTeile(
+	chapters: Chapter[],
+	chroniken: ChronikKennzeichnung[] = [],
+): EpubTeil[] {
+	const chronikNachKapitel = new Map(chroniken.map((chronik) => [chronik.slug, chronik]));
 	const teile: EpubTeil[] = [
 		{
 			art: 'titel',
@@ -130,6 +152,49 @@ export function epubTeile(chapters: Chapter[]): EpubTeil[] {
 					gruppe,
 					info,
 					kapitelSlug: abschnitt.config.slug,
+				});
+			}
+		}
+
+		// Die Chronik folgt dem Wissen, wie im Buch. Je Teil entsteht ein eigenes
+		// Blatt, weil ein Lesegerät nur zwischen Blättern blättern kann. Die
+		// Zeitalter tragen die Motive 7, 8 und 9 in ihrer Reihenfolge.
+		const chronik = chronikNachKapitel.get(abschnitt.config.slug);
+		if (chronik) {
+			const einleitung = chronikAnchor(chronik.slug);
+			teile.push({
+				art: 'chronik',
+				slug: einleitung,
+				anker: einleitung,
+				titel: chronik.titel,
+				ebene: 2,
+				kapitelSlug: chronik.slug,
+				schnitt: { art: 'einleitung' },
+			});
+
+			chronik.zeitalter.forEach((zeitalter, index) => {
+				const blatt = chronikTeilAnchor(chronik.slug, zeitalter.datei);
+				teile.push({
+					art: 'chronik',
+					slug: blatt,
+					anker: blatt,
+					titel: zeitalter.titel,
+					ebene: 3,
+					kapitelSlug: chronik.slug,
+					schnitt: { art: 'zeitalter', motiv: index + 7, datei: zeitalter.datei },
+				});
+			});
+
+			if (chronik.nachwort) {
+				const blatt = chronikTeilAnchor(chronik.slug, 'nachwort');
+				teile.push({
+					art: 'chronik',
+					slug: blatt,
+					anker: blatt,
+					titel: chronik.nachwort.titel,
+					ebene: 3,
+					kapitelSlug: chronik.slug,
+					schnitt: { art: 'nachwort' },
 				});
 			}
 		}

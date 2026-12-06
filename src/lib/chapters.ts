@@ -103,6 +103,10 @@ export function chapterKnowledgePath(chapter: Pick<Chapter, 'slug'>): string {
 	return `${chapterPath(chapter)}wissen/`;
 }
 
+export function chapterChronikPath(chapter: Pick<Chapter, 'slug'>): string {
+	return `${chapterPath(chapter)}chronik/`;
+}
+
 export function recipePath(recipe: Pick<Recipe, 'titel' | 'kapitel'>): string {
 	return `/kapitel/${recipe.kapitel}/rezepte/${slugify(recipe.titel)}/`;
 }

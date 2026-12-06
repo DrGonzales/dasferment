@@ -155,6 +155,42 @@ function setOutline(pdfDoc, outline) {
 	pdfDoc.catalog.set(PDFName.of('Outlines'), outlineRef);
 }
 
+/**
+ * Paged.js misst die Höhe jedes Elements, bevor es umbrochen wird. Ein verzögert
+ * geladenes Bild hat dann noch keine Höhe, und der Umbruch dreht sich im Kreis,
+ * statt eine Seite weiterzugehen. Die Markdown-Bilder der Chronik tragen
+ * `loading="lazy"`, die Rezepte ihre Bilder nicht – deshalb fällt das erst mit der
+ * Chronik auf. Alle Bilder werden hier auf sofortiges Laden gestellt und ihr
+ * Laden abgewartet, bevor der Umbruch beginnt.
+ */
+async function bilderLaden(tab) {
+	return tab.evaluate(async () => {
+		const bilder = [...document.images];
+
+		for (const bild of bilder) {
+			bild.loading = 'eager';
+			if (!bild.complete && bild.getAttribute('src')) {
+				// Der Wechsel auf `eager` allein löst in Chromium keinen Ladevorgang
+				// aus, wenn das Bild bisher zurückgestellt war.
+				bild.setAttribute('src', bild.getAttribute('src'));
+			}
+		}
+
+		await Promise.all(
+			bilder.map((bild) =>
+				bild.complete
+					? undefined
+					: new Promise((fertig) => {
+							bild.addEventListener('load', fertig, { once: true });
+							bild.addEventListener('error', fertig, { once: true });
+						}),
+			),
+		);
+
+		return bilder.length;
+	});
+}
+
 async function main() {
 	const file = await stat(entryFile).catch(() => null);
 	if (!file) {
@@ -177,6 +213,7 @@ async function main() {
 		await tab.goto(url, { waitUntil: 'networkidle0' });
 		await tab.evaluate(() => document.fonts.ready);
 		await tab.addScriptTag({ path: polyfillFile });
+		await bilderLaden(tab);
 
 		let total = 0;
 		await tab.exposeFunction('__buchFertig', (anzahl) => {
@@ -194,7 +231,8 @@ async function main() {
 		// --laufender-kopf selbst, je Seite, und das Stylesheet liest nur noch die
 		// Variable. Auf Kapitelanfangsseiten und Leerseiten bleibt der Rand leer.
 		const koepfe = await tab.evaluate(() => {
-			const kapitelWaehler = '.book-part__title, .knowledge-group__title, .register-group__title';
+			const kapitelWaehler =
+				'.book-part__title, .knowledge-group__title, .register-group__title, .chronik__titel, .chronik__zeitalter-titel';
 			let kapitel = '';
 			let rezept = '';
 			let gesetzt = 0;
@@ -216,7 +254,13 @@ async function main() {
 					gesetzt += 1;
 				}
 
-				if (kapitelTitel) kapitel = kapitelTitel.textContent.trim();
+				// Mit jeder neuen Überschrift beginnt ein Abschnitt. Das vorherige
+				// Rezept wäre sonst der Kolumnentitel der Wissens- und Chronikseiten,
+				// die ihm folgen.
+				if (kapitelTitel) {
+					kapitel = kapitelTitel.textContent.trim();
+					rezept = '';
+				}
 				if (rezeptTitel) rezept = rezeptTitel.textContent.trim();
 			}
 

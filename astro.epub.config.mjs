@@ -11,6 +11,13 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
 	srcDir: './src/epub',
 	outDir: './dist-epub',
+	image: {
+		// Markdown-Bilder nennen kein Format, und der Sharp-Dienst macht daraus
+		// standardmäßig WebP. Das ist kein Kernformat eines EPUB. Der eigene Dienst
+		// in `src/epub/bilddienst.mjs` lässt deshalb ohne Formatangabe PNG bleiben;
+		// alle Bilder aus `src/epub/` rufen ihr Format selbst auf.
+		service: { entrypoint: './src/epub/bilddienst.mjs', config: {} },
+	},
 	build: {
 		// Fester Ordnername, damit `make-epub.mjs` die Bilddateien unter genau
 		// diesem Namen im Archiv ablegen kann, ohne den Hash-Namen zu erraten.

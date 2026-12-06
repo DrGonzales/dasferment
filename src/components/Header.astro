@@ -14,7 +14,7 @@ const navigation = [
 ];
 
 function isCurrent(href: string) {
-	if (href === '/') return pathname === '/' || pathname.startsWith('/kapitel/');
+	if (href === '/') return pathname === '/';
 	return pathname === href || pathname.startsWith(`${href}`);
 }
 ---

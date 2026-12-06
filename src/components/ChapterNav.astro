@@ -1,16 +1,19 @@
 ---
 import {
+	chapterChronikPath,
 	chapterKnowledgePath,
 	chapterPath,
 	chapterRecipesPath,
 	type Chapter,
 } from '../lib/chapters';
+import { hasChronik as chapterHasChronik } from '../lib/chronik';
 
 interface Props {
 	chapter: Chapter;
+	hasChronik?: boolean;
 }
 
-const { chapter } = Astro.props;
+const { chapter, hasChronik = chapterHasChronik(chapter.slug) } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const withBase = (path: string) => `${base}${path}`;
 const pathname = Astro.url.pathname;
@@ -36,4 +39,12 @@ const pathname = Astro.url.pathname;
 	>
 		Wissen
 	</a>
+	{hasChronik && (
+		<a
+			href={withBase(chapterChronikPath(chapter))}
+			aria-current={pathname.startsWith(withBase(chapterChronikPath(chapter))) ? 'page' : undefined}
+		>
+			Chronik
+		</a>
+	)}
 </nav>

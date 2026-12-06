@@ -4,10 +4,12 @@ import { experimental_AstroContainer } from 'astro/container';
 import { actorImageFor } from '../../lib/actorImages';
 import { BOOK_SUBTITLE, BOOK_TITLE, bookSections } from '../../lib/book';
 import { allInfos as infos, allRecipes as rezepte, chapters as chapterConfigs } from '../../lib/chapters';
+import { chronikKennzeichnungen, loadChronik, type Chronik } from '../../lib/chronik';
 import { epubRegister, epubTeile, type EpubTeil } from '../../lib/epub';
 import { FIGUREN } from '../../lib/figuren';
 import { imageForRecipe } from '../../lib/pageImages';
-import { assignPortraits, SMALL_ACTOR_SIZE } from '../../lib/smallActors';
+import { assignPortraits, smallActorImage, SMALL_ACTOR_SIZE } from '../../lib/smallActors';
+import ChronikBlatt from '../components/Chronik.astro';
 import Gestalten from '../components/Gestalten.astro';
 import Kapitel from '../components/Kapitel.astro';
 import Rezept from '../components/Rezept.astro';
@@ -16,7 +18,24 @@ import Titelblatt from '../components/Titelblatt.astro';
 import Vorwort from '../components/Vorwort.astro';
 import Wissen from '../components/Wissen.astro';
 
-const teile = epubTeile(chapterConfigs);
+// Die Reihenfolge der Chronik-Blätter kommt aus dem Frontmatter von `history.md`.
+// Gerendert wird erst im Blatt selbst, damit die Teileiste keine Komponenten
+// durch die Kennung schleift.
+const teile = epubTeile(chapterConfigs, await chronikKennzeichnungen());
+
+const chroniken = new Map<string, Promise<Chronik>>();
+
+function chronikFuer(slug: string) {
+	const vorgemerkt = chroniken.get(slug);
+	if (vorgemerkt) return vorgemerkt;
+
+	const versprechen = loadChronik(slug).then((chronik) => {
+		if (!chronik) throw new Error(`Chronik fehlt: ${slug}`);
+		return chronik;
+	});
+	chroniken.set(slug, versprechen);
+	return versprechen;
+}
 
 // Die Rezeptbilder stehen im Buch fast seitenhoch, im EPUB sind sie Beiwerk zum
 // Text. Ein Reader zeigt sie höchstens in Spaltenbreite, und die meisten Geräte
@@ -141,6 +160,35 @@ async function propsFuer(teil: EpubTeil): Promise<Record<string, unknown>> {
 				portrait: ratschlag ? await bild(actorImageFor(ratschlag.sprecher, teil.kapitel.recipe.kapitel), PORTRAIT_BILD) : undefined,
 			};
 		}
+		case 'chronik': {
+			const chronik = await chronikFuer(teil.kapitelSlug);
+			const motiv = teil.schnitt.art === 'zeitalter' ? teil.schnitt.motiv : undefined;
+			const inhalt =
+				teil.schnitt.art === 'einleitung'
+					? chronik.einleitung
+					: teil.schnitt.art === 'nachwort'
+						? chronik.nachwort?.Content
+						: chronik.kapitel.find((abschnitt) => abschnitt.datei === teil.schnitt.datei)
+								?.Content;
+
+			if (!inhalt) throw new Error(`Chronik-Blatt ohne Text: ${teil.slug}`);
+
+			return {
+				// Jedes Chronik-Blatt trägt die Chronik als Überschrift und den Titel
+				// seines Teils darunter. Die Markdown-Dateien beginnen mit der dritten
+				// Ebene, ohne diese zwei Stufen wäre der Sprung von `h1` auf `h3` falsch.
+				titel: chronik.titel,
+				teil: teil.schnitt.art === 'einleitung' ? undefined : teil.titel,
+				inhalt,
+				motiv: motiv
+					? await bild(
+							smallActorImage(String(motiv), teil.kapitelSlug),
+							SMALL_ACTOR_SIZE,
+							'png',
+						)
+					: undefined,
+			};
+		}
 		case 'register':
 			return {
 				gruppen: registerGruppen,
@@ -161,6 +209,7 @@ const KOMPONENTEN = {
 	kapitel: Kapitel,
 	wissen: Wissen,
 	rezept: Rezept,
+	chronik: ChronikBlatt,
 	register: Register,
 } as const;
 
@@ -171,6 +220,13 @@ export const GET = async ({ props }: { props: { teil: EpubTeil } }) => {
 	const body = await container.renderToString(KOMPONENTEN[teil.art], {
 		props: await propsFuer(teil),
 	});
+
+	// Markdown-Bilder bringt Astro mit absolutem Pfad aus. Die Blätter liegen im
+	// Archiv unter `EPUB/text/`, ein Verweis muss deshalb eine Ebene höher zeigen.
+	// Die eigenen `getImage`-Ergebnisse beginnen schon mit `../` und bleiben unberührt.
+	const ausgerichtet = body
+		.replaceAll('"/assets/', `"${ASSET_PFAD}assets/`)
+		.replaceAll(', /assets/', `, ${ASSET_PFAD}assets/`);
 
 	// Die Titelseite trägt den Einband als Bild und ist zugleich das erste Blatt.
 	// `epub:type` unterscheidet sie damit von den reinen Textteilen.
@@ -187,7 +243,7 @@ export const GET = async ({ props }: { props: { teil: EpubTeil } }) => {
 		<link rel="stylesheet" type="text/css" href="${ASSET_PFAD}styles/epub.css" />
 	</head>
 	<body epub:type="${epubType}" class="${teil.art}" id="${teil.anker}">
-${body}
+${ausgerichtet}
 	</body>
 </html>`;
 

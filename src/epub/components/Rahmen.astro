@@ -2,9 +2,15 @@
 interface Props {
 	titel: string;
 	kicker?: string;
+	/**
+	 * Zweite Überschrift über dem Text. Die Chronik braucht sie, weil ihre
+	 * Markdown-Dateien mit der dritten Ebene beginnen und ein Sprung von `h1`
+	 * auf `h3` die Reihenfolge der Ebenen brechen würde.
+	 */
+	untertitel?: string;
 }
 
-const { titel, kicker } = Astro.props;
+const { titel, kicker, untertitel } = Astro.props;
 ---
 
 <section class="blatt">
@@ -16,5 +22,6 @@ const { titel, kicker } = Astro.props;
 		)
 	}
 	<h1 class="blatt__titel">{titel}</h1>
+	{untertitel && <h2 class="blatt__untertitel">{untertitel}</h2>}
 	<slot />
 </section>

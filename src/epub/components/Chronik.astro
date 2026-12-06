@@ -1,0 +1,29 @@
+---
+import type { ChronikContent } from '../../lib/chronik';
+import Rahmen from './Rahmen.astro';
+
+interface Props {
+	/** Überschrift der Chronik selbst; sie steht auf jedem ihrer Blätter. */
+	titel: string;
+	/** Titel des Teils, den dieses Blatt zeigt. Fehlt er, beginnt das Blatt mit dem Text. */
+	teil?: string;
+	inhalt: ChronikContent;
+	motiv?: { src: string; breite: number; hoehe: number };
+}
+
+const { titel, teil, inhalt: Inhalt, motiv } = Astro.props;
+---
+
+<Rahmen titel={titel} kicker="Chronik" untertitel={teil}>
+	{
+		motiv && (
+			<figure class="chronik__motiv">
+				<img src={motiv.src} width={motiv.breite} height={motiv.hoehe} alt="" />
+			</figure>
+		)
+	}
+
+	<div class="chronik__text">
+		<Inhalt />
+	</div>
+</Rahmen>

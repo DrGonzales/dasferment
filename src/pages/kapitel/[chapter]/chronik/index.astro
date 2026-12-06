@@ -1,0 +1,156 @@
+---
+import SkipLink from '../../../../components/SkipLink.astro';
+import { Image } from 'astro:assets';
+import ChapterNav from '../../../../components/ChapterNav.astro';
+import Footer from '../../../../components/Footer.astro';
+import Header from '../../../../components/Header.astro';
+import SeoHead from '../../../../components/SeoHead.astro';
+import {
+	chapterChronikPath,
+	chapterPath,
+	chapters,
+	type Chapter,
+} from '../../../../lib/chapters';
+import { hasChronik, loadChronik } from '../../../../lib/chronik';
+import { smallActorImage, SMALL_ACTOR_SIZE } from '../../../../lib/smallActors';
+import { shorten } from '../../../../lib/seo';
+import '../../../../styles/global.css';
+
+export function getStaticPaths() {
+	return chapters.filter((chapter) => hasChronik(chapter.slug)).map((chapter) => ({
+		params: { chapter: chapter.slug },
+		props: { chapter },
+	}));
+}
+
+interface Props {
+	chapter: Chapter;
+}
+
+const { chapter } = Astro.props;
+const chronik = await loadChronik(chapter.slug);
+if (!chronik) {
+	throw new Error(`Chronik fehlt: ${chapter.slug}`);
+}
+const Einleitung = chronik.einleitung;
+const Nachwort = chronik.nachwort?.Content;
+const motive = ['7', '8', '9']
+	.map((nummer) => smallActorImage(nummer, chapter.slug))
+	.filter((image) => image !== undefined);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const withBase = (path: string) => `${base}${path}`;
+const canonicalPath = chapterChronikPath(chapter);
+const canonicalUrl = Astro.site
+	? new URL(withBase(canonicalPath), Astro.site).toString()
+	: withBase(canonicalPath);
+const description = shorten(
+	chronik.beschreibung ?? chronik.untertitel ?? chronik.titel,
+);
+---
+
+<!doctype html>
+<html lang="de">
+	<head>
+		<SeoHead
+			title={`Chronik: ${chronik.titel}`}
+			description={description}
+			canonicalUrl={canonicalUrl}
+			base={base}
+			breadcrumbs={[
+				{ name: 'Startseite', path: '/' },
+				{ name: chapter.titel, path: chapterPath(chapter) },
+				{ name: 'Chronik', path: canonicalPath },
+			]}
+		/>
+	</head>
+	<body>
+		<SkipLink />
+		<div class="site-shell">
+			<Header />
+
+			<main id="main" class="repertoire knowledge-page chronik-page">
+				<ChapterNav chapter={chapter} />
+
+				<header class="section-heading chronik-page__heading">
+					<div>
+						<p class="section-heading__kicker">Chronik</p>
+						<h1 id="chronik-titel">{chronik.titel}</h1>
+						{chronik.untertitel && <p class="chronik__subtitle">{chronik.untertitel}</p>}
+					</div>
+				</header>
+
+				<nav class="knowledge-index chronik-index" aria-label="Sprungmarken zur Chronik">
+					<p class="knowledge-index__label">
+						<span aria-hidden="true">❦</span>
+						Die drei Zeitalter
+					</p>
+					<ul>
+						{chronik.kapitel.map((teil) => (
+							<li>
+								<a href={`#chronik-${teil.datei}`}>{teil.titel}</a>
+							</li>
+						))}
+						{chronik.nachwort && (
+							<li>
+								<a href="#chronik-nachwort">{chronik.nachwort.titel}</a>
+							</li>
+						)}
+					</ul>
+				</nav>
+
+				<div class="knowledge-groups chronik-body">
+					<div class="chronik-prose chronik-prose--intro">
+						<Einleitung />
+					</div>
+
+					<div class="chronik-zeitalter">
+						{chronik.kapitel.map((teil, index) => {
+							const Content = teil.Content;
+							const motiv = motive[index];
+							return (
+								<article
+									class="chronik-zeitalter__eintrag"
+									id={`chronik-${teil.datei}`}
+									aria-labelledby={`chronik-${teil.datei}-titel`}
+								>
+									{motiv && (
+										<Image
+											class="chronik-motiv"
+											src={motiv}
+											alt=""
+											aria-hidden="true"
+											width={SMALL_ACTOR_SIZE}
+											height={SMALL_ACTOR_SIZE}
+											quality={78}
+											loading="lazy"
+											decoding="async"
+										/>
+									)}
+									<h2 id={`chronik-${teil.datei}-titel`}>{teil.titel}</h2>
+									<div class="chronik-prose">
+										<Content />
+									</div>
+								</article>
+							);
+						})}
+					</div>
+
+					{chronik.nachwort && Nachwort && (
+						<section
+							class="chronik-nachwort"
+							id="chronik-nachwort"
+							aria-labelledby="chronik-nachwort-titel"
+						>
+							<h2 id="chronik-nachwort-titel">{chronik.nachwort.titel}</h2>
+							<div class="chronik-prose">
+								<Nachwort />
+							</div>
+						</section>
+					)}
+				</div>
+			</main>
+
+			<Footer />
+		</div>
+	</body>
+</html>

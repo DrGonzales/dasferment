@@ -2566,3 +2566,167 @@ img {
 		flex-direction: column;
 	}
 }
+
+/* Chronik – eigene Seite je Kapitel, Layout wie die Wissensseite. */
+.chronik-page__heading {
+	display: block;
+}
+
+.chronik-page__heading h1 {
+	max-width: 30ch;
+}
+
+.chronik__subtitle {
+	max-width: 44rem;
+	margin: 0.9rem 0 0;
+	color: var(--ink-soft);
+	font-family: var(--display);
+	font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+	font-style: italic;
+}
+
+.chronik-figuren {
+	display: flex;
+	flex-wrap: wrap;
+	gap: clamp(1rem, 3vw, 2rem);
+	margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.chronik-figuren__figur {
+	width: clamp(5rem, 10vw, 8rem);
+	margin: 0;
+}
+
+.chronik-figuren img {
+	display: block;
+	width: 100%;
+	height: auto;
+	object-fit: contain;
+}
+
+.chronik-prose {
+	max-width: 44rem;
+	font-size: clamp(1rem, 1.4vw, 1.1rem);
+	line-height: 1.75;
+}
+
+.chronik-prose p {
+	margin: 0 0 1.1rem;
+}
+
+.chronik-prose em {
+	color: var(--ink-soft);
+}
+
+.chronik-prose h4,
+.chronik-prose h5 {
+	margin: 2rem 0 0.7rem;
+	font-family: var(--display);
+	font-weight: 500;
+	line-height: 1.2;
+}
+
+.chronik-prose h4 {
+	font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
+.chronik-prose h5 {
+	color: var(--rust);
+	font-size: 0.78rem;
+	font-variant: small-caps;
+	letter-spacing: 0.12em;
+}
+
+.chronik-prose ul {
+	margin: 0 0 1.2rem;
+	padding-left: 1.4rem;
+}
+
+.chronik-prose li {
+	margin-bottom: 0.4rem;
+}
+
+.chronik-prose p:has(> strong:only-child) {
+	margin: 1.6rem 0;
+	padding-left: 1rem;
+	border-left: 2px solid var(--gold);
+	color: var(--rust-dark);
+	font-family: var(--display);
+	font-size: 1.05rem;
+}
+
+.chronik-prose img {
+	display: block;
+	width: min(100%, 32rem);
+	height: auto;
+	margin: 1.5rem 0;
+}
+
+.chronik-zeitalter__eintrag {
+	padding-top: clamp(2.4rem, 5vw, 4rem);
+	scroll-margin-top: 2rem;
+}
+
+.chronik-zeitalter__eintrag::after {
+	display: block;
+	clear: both;
+	content: "";
+}
+
+.chronik-zeitalter__eintrag h2 {
+	max-width: 34ch;
+	margin: 0 0 1.2rem;
+	font-family: var(--display);
+	font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+	font-weight: 500;
+	letter-spacing: -0.025em;
+	line-height: 1.15;
+}
+
+.chronik-motiv {
+	float: left;
+	margin: 0.35rem 1.2rem 0.6rem 0;
+}
+
+.chronik-nachwort {
+	margin-top: clamp(2.4rem, 5vw, 4rem);
+	padding-top: clamp(1.5rem, 3vw, 2.5rem);
+	border-top: 1px solid var(--line);
+	scroll-margin-top: 2rem;
+}
+
+.chronik-nachwort h2 {
+	margin: 0 0 1.2rem;
+	font-family: var(--display);
+	font-size: clamp(1.4rem, 2.4vw, 2rem);
+	font-weight: 500;
+}
+
+@media (max-width: 960px) {
+	.chronik-layout {
+		display: block;
+	}
+
+	.chronik-index {
+		position: static;
+		margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+		padding: clamp(1.2rem, 2.5vw, 1.8rem) 0;
+		border-top: 1px solid var(--line);
+		border-bottom: 1px solid var(--line);
+		border-left: 0;
+	}
+
+	.chronik-index ul {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.4rem;
+	}
+}
+
+@media (max-width: 640px) {
+	.chronik-motiv {
+		float: none;
+		display: block;
+		margin: 0 0 1rem;
+	}
+}

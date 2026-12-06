@@ -40,6 +40,13 @@ const sitemapChunk = (page) => {
 export default defineConfig({
 	site,
 	base,
+	image: {
+		// Markdown-Bilder kennen kein `widths`/`sizes`. Die Vorgabe lässt Astro
+		// für sie ein `srcset` erzeugen; Bildkomponenten mit eigenen Breiten
+		// behalten ihre Werte. Die globalen Bildstile bleiben aus, weil
+		// `global.css` die Darstellung bereits selbst festlegt.
+		layout: 'constrained',
+	},
 	integrations: [
 		sitemap({
 			// Die alten `/rezepte/<slug>/`-Weiterleitungen sind keine Inhalte,
