@@ -32,7 +32,7 @@ Die Zubereitungen unterscheiden sich von Gegend zu Gegend. Manche werden mit wen
 
 Es wäre jedoch voreilig, alle diese Speisen auf einen einzigen Ursprung zurückzuführen. Die chinesische Fermentationsgeschichte ist reich und vielfältig und besitzt ihre eigenen regionalen Entwicklungen.
 
-![Connie und Katze probiern verschiedene Sorten von Krauf](../../../pic/chronic/lactation/verschiedenesorten.png)
+![Connie und Katze probieren verschiedene Sorten von Kraut](../../../pic/chronic/lactation/verschiedenesorten.png)
 
 „Hier wird also nicht einfach nur Gemüse aufbewahrt. Jede Gegend hat ihre eigene Art, es zu verwandeln.“
 
@@ -84,7 +84,7 @@ Zwar besitzen sowohl China als auch Europa alte Traditionen der Gemüsekonservie
 
 Es ist gut möglich, dass sich ähnliche Verfahren unabhängig entwickelten und sich später durch Handelskontakte und Wanderungen gegenseitig beeinflussten.
 
-![Connie und Katze schauen sich die alte Rezeptbücher an](../../../pic/chronic/lactation/alterbuecher.png)
+![Connie und Katze schauen sich die alten Rezeptbücher an](../../../pic/chronic/lactation/alterbuecher.png)
 
 „Vielleicht suchen die Menschen zu oft nach einem einzigen Erfinder, obwohl die Wahrheit viel größer ist.“
 
@@ -104,7 +104,7 @@ Was heute in vielen Ländern als traditionelle Zutat gilt, war dort einst eine f
 
 So veränderten neue Zutaten auch die Welt der Fermente. Alte Rezepte wurden angepasst, neue Geschmacksrichtungen entstanden und regionale Küchen entwickelten sich weiter.
 
-![Connie und Katze stellen Sauerkrauf Kimchi gegenüber](../../../pic/chronic/lactation/sauerkrautvskimchi.png)
+![Connie und Katze stellen Sauerkraut Kimchi gegenüber](../../../pic/chronic/lactation/sauerkrautvskimchi.png)
 
 „Beide bestehen aus Kohl, doch sie erzählen ganz unterschiedliche Geschichten.“
 

@@ -59,7 +59,7 @@ Die Chronik-Seite SHALL die Überschriften hierarchisch ohne übersprungene Eben
 
 ### Requirement: Bilder der Chronik
 
-Die Chronik-Seite SHALL die Zeitalter mit dekorativen Motiven begleiten. Die Chronik-Illustrationen aus den Markdown-Quellen MUSS sie als optimierte, unbeschnittene Bilder mit Alternativtext ausliefern. Die Bilder MÜSSEN in mehreren Breiten mit `srcset` und `sizes` angeboten werden, sodass schmale Bildschirme nicht die volle Quellbreite laden. Figurenportraits im Kopfbereich MUST sie nicht anzeigen.
+Die Chronik-Seite SHALL die Zeitalter mit dekorativen Motiven begleiten. Die Chronik-Illustrationen aus den Markdown-Quellen MUSS sie als optimierte, unbeschnittene Bilder mit Alternativtext ausliefern. Die Bilder MÜSSEN horizontal mittig im Lesetext stehen. Die Bilder MÜSSEN in mehreren Breiten mit `srcset` und `sizes` angeboten werden, sodass schmale Bildschirme nicht die volle Quellbreite laden. Figurenportraits im Kopfbereich MUST sie nicht anzeigen.
 
 #### Scenario: Zeitalter-Motive
 
@@ -70,6 +70,11 @@ Die Chronik-Seite SHALL die Zeitalter mit dekorativen Motiven begleiten. Die Chr
 
 - **WHEN** die Chronik-Seite betrachtet wird
 - **THEN** erscheinen die Illustrationsbilder der Chronik vollständig, mit Alternativtext und ohne Portraits von Connie oder Katze im Kopfbereich
+
+#### Scenario: Mittige Ausrichtung der Illustrationen
+
+- **WHEN** eine Chronik-Illustration im Lesetext dargestellt wird
+- **THEN** steht sie horizontal mittig im Text und wird nicht beschnitten
 
 #### Scenario: Schmaler Bildschirm und Bilder
 

@@ -67,7 +67,7 @@ Die Druckfassung SHALL die Chronik eines Kapitels nach dessen Rezepten und Wisse
 
 ### Requirement: Chronik seitenweise im Buch
 
-Die Druckfassung SHALL die Chronik als fortlaufenden Lesetext mit eigenen Überschriften setzen und ihre Bilder vollständig, unbeschnitten und ohne eigenen Seitenumbruch eines Bildes anzeigen. Chronikseiten MÜSSEN in Inhalt und Lesezeichen erreichbar sein.
+Die Druckfassung SHALL die Chronik als fortlaufenden Lesetext mit eigenen Überschriften setzen und ihre Bilder vollständig, unbeschnitten und horizontal mittig im Satzspiegel anzeigen. Ein Bild MUSS ohne eigenen Seitenumbruch desselben Bildes auskommen. Chronikseiten MÜSSEN in Inhalt und Lesezeichen erreichbar sein.
 
 #### Scenario: Chronik im Inhaltsverzeichnis
 
@@ -77,7 +77,7 @@ Die Druckfassung SHALL die Chronik als fortlaufenden Lesetext mit eigenen Übers
 #### Scenario: Illustration im Text
 
 - **WHEN** eine Chronikillustration im Text steht
-- **THEN** erscheint sie in der vollen Satzspiegelbreite, ohne Beschnitt und ohne dass ein Bild allein eine Seite füllt
+- **THEN** erscheint sie in der vollen Satzspiegelbreite, mittig ausgerichtet, ohne Beschnitt und ohne dass ein Bild allein eine Seite füllt
 
 ### Requirement: Kolumnentitel je Abschnitt
 
