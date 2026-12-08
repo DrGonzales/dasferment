@@ -12,6 +12,8 @@ Doch je weiter sie ihre Reise fortsetzten, desto erstaunlicher wurde die Vielfal
 
 In manchen Gegenden wurde Kohl fein geschnitten und in großen Fässern gestampft. Anderswo legte man ganze Rettiche in Salzlake. Wieder andere Küchen verwendeten Gewürze, Kräuter, Knoblauch oder Früchte, um ihren Fermenten eine ganz eigene Note zu verleihen.
 
+![Connie und Katze schauen sich die Weltkarte an](../../../pic/chronic/lactation/karte.png)
+
 „Katze“, fragte Connie, während sie ihre Landkarte ausbreitete, „wie kann es sein, dass so viele Menschen auf der Welt ähnliche Speisen herstellen, obwohl ihre Länder so weit voneinander entfernt liegen?“
 
 „Miau. Manche Dinge reisen mit den Händlern und Seefahrern. Andere werden von den Menschen selbst entdeckt. Und wieder andere verändern sich, wenn fremde Zutaten in eine Küche gelangen.“
@@ -30,11 +32,9 @@ Die Zubereitungen unterscheiden sich von Gegend zu Gegend. Manche werden mit wen
 
 Es wäre jedoch voreilig, alle diese Speisen auf einen einzigen Ursprung zurückzuführen. Die chinesische Fermentationsgeschichte ist reich und vielfältig und besitzt ihre eigenen regionalen Entwicklungen.
 
-Connie betrachtete ein großes Gefäß voller gesäuerter Kohlblätter.
+![Connie und Katze probiern verschiedene Sorten von Krauf](../../../pic/chronic/lactation/verschiedenesorten.png)
 
 „Hier wird also nicht einfach nur Gemüse aufbewahrt. Jede Gegend hat ihre eigene Art, es zu verwandeln.“
-
-Katze nickte.
 
 „Miau. Und vermutlich behauptet auch hier jeder, dass sein Vorratsgefäß das beste sei.“
 
@@ -52,11 +52,11 @@ Im Laufe der Zeit wurde Kimchi zu einem wichtigen Bestandteil der koreanischen E
 
 Familien und Nachbarschaften bereiteten gemeinsam große Mengen zu, um für die kommenden Monate gerüstet zu sein.
 
-Connie beobachtete eine Gruppe von Frauen, die Kohlblätter mit einer würzigen Mischung bestrichen und sorgfältig in große Tongefäße schichteten.
+![Connie und Katze schauen sich die Herstellung von Kimchi an](../../../pic/chronic/lactation/historischeherstelleung.png)
 
 „Katze, hier geht es nicht nur um das Essen. Die Menschen arbeiten zusammen, tauschen Wissen aus und bereiten sich gemeinsam auf den Winter vor.“
 
-Katze schnupperte an einer roten Chilischote und wich ein kleines Stück zurück.
+![Katze schnupperte an einer roten Chilischote und wich ein kleines Stück zurück](../../../pic/chronic/lactation/chilli.png)
 
 „Miau. Und manche scheinen dabei auch keine Angst vor einer ordentlichen Portion Feuer zu haben.“
 
@@ -84,11 +84,9 @@ Zwar besitzen sowohl China als auch Europa alte Traditionen der Gemüsekonservie
 
 Es ist gut möglich, dass sich ähnliche Verfahren unabhängig entwickelten und sich später durch Handelskontakte und Wanderungen gegenseitig beeinflussten.
 
-Connie hob ein altes Rezeptbuch auf.
+![Connie und Katze schauen sich die alte Rezeptbücher an](../../../pic/chronic/lactation/alterbuecher.png)
 
 „Vielleicht suchen die Menschen zu oft nach einem einzigen Erfinder, obwohl die Wahrheit viel größer ist.“
-
-Katze legte sich auf das Buch.
 
 „Miau. Wenn es um gutes Kraut geht, sollten ohnehin nicht nur die Geschichtsschreiber das letzte Wort haben.“
 
@@ -106,11 +104,9 @@ Was heute in vielen Ländern als traditionelle Zutat gilt, war dort einst eine f
 
 So veränderten neue Zutaten auch die Welt der Fermente. Alte Rezepte wurden angepasst, neue Geschmacksrichtungen entstanden und regionale Küchen entwickelten sich weiter.
 
-Connie betrachtete eine Schale mit rotem Kimchi und daneben einen Topf mit deutschem Sauerkraut.
+![Connie und Katze stellen Sauerkrauf Kimchi gegenüber](../../../pic/chronic/lactation/sauerkrautvskimchi.png)
 
 „Beide bestehen aus Kohl, doch sie erzählen ganz unterschiedliche Geschichten.“
-
-Katze schnupperte erst am einen, dann am anderen.
 
 „Miau. Und beide passen hervorragend zu einer ordentlichen Mahlzeit.“
 
@@ -128,11 +124,10 @@ Und sie zeigt, dass Kultur nicht nur in Palästen, auf Schlachtfeldern oder in d
 
 Sie entsteht auch in Küchen, Vorratskammern und kleinen Werkstätten, in denen Menschen täglich etwas herstellen, das ihre Familien ernährt.
 
-Connie rollte die Landkarte zusammen.
+![Connie rollte die Landkarte zusammen](../../../pic/chronic/lactation/wegrauemen.png)
+
 
 „Katze, ich glaube, wir haben noch längst nicht alle Länder besucht.“
-
-Katze gähnte.
 
 „Miau. Solange es dort etwas zu probieren gibt, bin ich bereit.“
 
