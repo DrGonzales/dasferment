@@ -60,7 +60,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 | `npm run build` | statischer Build nach `dist/`, aktuell 195 Seiten |
 | `npm run preview` | Build lokal ansehen |
 | `npx astro build` | Build ohne npm-Skript, wenn `npm` nicht verfügbar ist |
-| `npm run build:book` | Buch-Build nach `dist-book/`, eine Seite, aktuell 192 Druckseiten |
+| `npm run build:book` | Buch-Build nach `dist-book/`, eine Seite, aktuell 194 Druckseiten |
 | `npm run make:pdf` | Buch-Build plus `dist-book/das-ferment.pdf` |
 | `npm run check:book` | prüft den fertigen Umbruch im Browser und das PDF, siehe `scripts/buch-pruefen.mjs` |
 | `npm run build:epub` | EPUB-Build nach `dist-epub/`, 109 Blätter als `.xhtml` |

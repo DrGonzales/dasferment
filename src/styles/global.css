@@ -2659,7 +2659,7 @@ img {
 	display: block;
 	width: min(100%, 32rem);
 	height: auto;
-	margin: 1.5rem 0;
+	margin: 1.5rem auto;
 }
 
 .chronik-zeitalter__eintrag {

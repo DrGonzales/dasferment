@@ -936,7 +936,7 @@ a {
 	display: block;
 	width: 100%;
 	height: auto;
-	margin: 3.6mm 0;
+	margin: 3.6mm auto;
 	object-fit: contain;
 	break-inside: avoid;
 }
