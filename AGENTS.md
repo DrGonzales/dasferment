@@ -351,7 +351,7 @@ Mittelalterliches Kochbuch auf Pergament: Pergament, warme Naturfarben, dunkle T
 * Keine festen Pixelbreiten für Layout und Typografie, dafür `clamp()`.
 * Es darf niemals horizontales Scrollen entstehen.
 * Rezeptlayout: auf Desktop Rezeptinformationen links und Rezeptbild rechts, auf kleinen Bildschirmen einspaltig, das Bild darf oberhalb stehen. Die Bildspalte ist auf 24 rem begrenzt, damit unter kurzen Einleitungen kein Leerraum entsteht.
-* Zutaten und Arbeitsschritte eines Rezepts stehen bei mindestens 17 px, Kapitälchen-, Kategorie- und Bildunterschrift-Labels bei mindestens 12 px. Kleiner Text erreicht gegen jeden Pergamentton mindestens 4,5:1 Kontrast; `--gold` bleibt Linien und Ornamenten vorbehalten.
+* Lese-Fließtext steht auf allen Inhaltsseiten bei mindestens 17 px, Kapitälchen-, Kategorie-, Zähl- und Bildunterschrift-Labels bei mindestens 12 px. Kleiner Text erreicht gegen jeden Pergamentton mindestens 4,5:1 Kontrast; `--gold` bleibt Linien und Ornamenten vorbehalten. Ausgenommen sind Hauptnavigation, Kapitel-Navigation und Karten-Chrome; Buch und EPUB folgen eigenen Regeln.
 * Kodex-Bereich und Rezeptdaten werden visuell getrennt, nicht vermischt.
 * Keine dekorativen Bilder, die Layout oder Lesefluss stören.
 
