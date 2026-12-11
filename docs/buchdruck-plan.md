@@ -457,18 +457,18 @@ Reihenfolge nach `PagedPolyfill.preview()`, alles ohne zweiten Umbruch:
 
 | | |
 | --- | --- |
-| Umfang | 194 Seiten: Titel (1), Inhalt (2 bis 5), Vorwort (7), Gestalten (8), drei Kapitelblätter (9, 129, 167), Rezeptteil mit Bild 11 bis 173 und Text bis 174, Chronik des ersten Kapitels (110 bis 128), Register (185 bis 194). Drei Leerseiten insgesamt (6, 92, 134) |
+| Umfang | 196 Seiten: Titel (1), Inhalt (2 bis 5), Vorwort (7), Gestalten (8), drei Kapitelblätter (9, 131, 169), Rezeptteil mit Bild 11 bis 175 und Text bis 176, Chronik des ersten Kapitels (110 bis 130), Register (187 bis 196). Drei Leerseiten insgesamt (6, 92, 136) |
 | Gestalten | „Connie und Katze“ auf Seite 8, Text aus `src/lib/figuren.ts`, dieselbe Quelle wie `/ueber-diese-seite/`. Beide Portraits 24 mm breit links neben dem Text, 384 px, JPEG |
 | Register | „Register der Rezepte“, Zutatengruppen alphabetisch, ohne Anzahlangabe. Die 55 Rezepte stehen zweispaltig darunter mit `codex_titel`, Punct-Leader und Seitenzahl |
 | Seitengröße | MediaBox 154,18 × 215,9 mm, TrimBox 148 × 210 mm bei 3 mm Versatz |
-| Rezeptseiten | 55 Bildseiten und 57 Textseiten. Jede Bildseite steht auf Recto, der Text beginnt auf der Rückseite; längere Rezepte laufen auf einer Folgeseite weiter, die Leerseiten 6, 92 und 134 richten das nächste Bild wieder nach rechts aus |
+| Rezeptseiten | 55 Bildseiten und 57 Textseiten. Jede Bildseite steht auf Recto, der Text beginnt auf der Rückseite; längere Rezepte laufen auf einer Folgeseite weiter, die Leerseiten 6, 92 und 136 richten das nächste Bild wieder nach rechts aus |
 | Lesezeichen | 136, darunter Kapitel, Rezepte, Wissensgruppen und Einträge sowie Chronik und ihre Zeitalter. Das Inhaltsverzeichnis nennt 134 Sprungmarken |
-| Dateigröße | 46,5 MB bei 1024 px Bildbreite und JPEG 80. Die elf Chronik-Illustrationen liegen als verlustfreies PNG im PDF, weil sie aus dem Markdown kommen und dort kein Format gerufen wird |
+| Dateigröße | 54,6 MB bei 1024 px Bildbreite und JPEG 80. Die siebzehn Chronik-Illustrationen liegen als verlustfreies PNG im PDF, weil sie aus dem Markdown kommen und dort kein Format gerufen wird |
 | Rezeptbild | füllt die ganze Seite: 154 × 216 mm inklusive 3 mm Beschnitt, `object-fit: cover` schneidet von der 2:3-Quelle oben und unten je rund 7,5 mm ab |
 | Rezeptüberschrift | nur `codex_titel`, Kategorien als Kicker darüber, kein sachlicher `titel` im Buch |
 | Transparenz | 24 `smask`-Einträge in `pdfimages -list`: die Wissensmotive und die drei Chronik-Motive 7, 8 und 9. Die Rezeptbilder sind deckend und haben keinen |
-| Kolumnentitel | 85 von 194 Seiten: alle Text-, Wissens- und Chronikseiten, keine Bildseite, Titelseite ohne Randinhalt. Auf Chronikseiten steht der Titel des Zeitalters, auf Wissensseiten der der Gruppe – nicht mehr der des letzten Rezepts |
-| Chronik | Seiten 110 bis 128, hinter dem Wissen des ersten Kapitels. Kopf mit Titel und Ornament, dann Einleitung, drei Zeitalter und Nachwort. Jedes Zeitalter beginnt auf einer neuen Seite und trägt sein Motiv (192 px, PNG) über der Überschrift. Die elf Illustrationen stehen mittig in Satzspiegelbreite, 1024 × 512 bei rund 222 dpi |
+| Kolumnentitel | 87 von 196 Seiten: alle Text-, Wissens- und Chronikseiten, keine Bildseite, Titelseite ohne Randinhalt. Auf Chronikseiten steht der Titel des Zeitalters, auf Wissensseiten der der Gruppe – nicht mehr der des letzten Rezepts |
+| Chronik | Seiten 110 bis 130, hinter dem Wissen des ersten Kapitels. Kopf mit Titel und Ornament, dann Einleitung, drei Zeitalter und Nachwort. Jedes Zeitalter beginnt auf einer neuen Seite und trägt sein Motiv (192 px, PNG) über der Überschrift. Die siebzehn Illustrationen stehen mittig in Satzspiegelbreite, 1024 × 512 bei rund 222 dpi |
 | Offen | Erster CI-Lauf. Wissen beginnt je Kapitel nach den Rezepten, die Chronik nach dem Wissen; jede Gruppe und jedes Zeitalter startet auf einer neuen Seite |
 
 ### Prüfstand des letzten Laufs
@@ -477,11 +477,11 @@ Alles mit den Bordmitteln des Projekts nachprüfbar, `poppler-utils` vorausgeset
 
 | Prüfung | Kommando | Ergebnis |
 | --- | --- | --- |
-| Umbruch | `npm run make:pdf` | 194 Seiten im Umbruch, 194 gemeldet |
+| Umbruch | `npm run make:pdf` | 196 Seiten im Umbruch, 196 gemeldet |
 | Inhaltsverzeichnis | Ausgabe von `make-pdf.mjs` | 134 Sprungmarken, 136 Lesezeichen, keine fehlende Seite |
 | Lesezeichen | `pdf-lib` über das fertige PDF | 136 Einträge, keine weichen Trennzeichen in den Titeln |
 | Seitengröße | `pdf-lib` | MediaBox 154,18 × 215,9 mm, TrimBox 148 × 210 mm bei 3 mm Versatz |
-| Rezeptpaare | `npm run check:book` | 55 Bildseiten 11 bis 173 auf Recto, je mit Text auf der Rückseite, keine mit Kolumnentitel, Bild 113 mm breit und mittig |
+| Rezeptpaare | `npm run check:book` | 55 Bildseiten 11 bis 175 auf Recto, je mit Text auf der Rückseite, keine mit Kolumnentitel, Bild 113 mm breit und mittig |
 | Blattsatz | `npm run check:book` | kein Element steht im Blocksatz: `text-align: left` im Body und kein Überschriften-, Kicker- oder Claim-Element erbt `text-align-last: justify` |
 | Anker | `dist-book/index.html` | keine doppelte `id`, keine tote Sprungmarke |
 | Website | `npm run build` | 195 Seiten, Buchausgabe verändert die Website nicht |

@@ -12,15 +12,13 @@ Sie kannten die Wirkung des Salzes, beobachteten die Bläschen in der Lake, roch
 
 Doch die eigentlichen Arbeiter waren zu klein, um mit bloßem Auge erkannt zu werden.
 
-Connie stand in einer Gelehrtenstube vor einem seltsamen Gerät aus Glas und Metall.
+![Connie erklärt Katze das Mikroskop](../../../pic/chronic/lactation/mikroskop.png)
 
 „Katze, was mag das wohl sein?“
 
-Katze sprang auf den Tisch, betrachtete die runden Linsen und entdeckte plötzlich ihr eigenes, stark vergrößertes Antlitz.
+![Katze schaut durch das Mikroskop](../../../pic/chronic/lactation/katzschautaufhefen.png)
 
-„Miau! Wer hat denn diese riesige Katze in das Glas gesperrt?“
-
-Es war ein Mikroskop. Und mit ihm sollte sich der Blick auf die Welt für immer verändern.
+„Miau! Wer hat denn diese riesigen Wesen in das Glas gesperrt?“
 
 ### Die Entdeckung einer unsichtbaren Welt
 
@@ -40,11 +38,9 @@ Nun wurde verständlich, dass die Umwandlung von Zucker in Säuren, Alkohol und 
 
 Lebewesen verrichteten diese Arbeit.
 
-Connie blickte durch das Mikroskop.
+![Wildes Leben unter dem Mikroskop](../../../pic/chronic/lactation/alchemistischefermentationimklosterlabor.png)
 
 „So viele kleine Wesen! Und sie leben mitten in unserem Gemüse?“
-
-Katze betrachtete das Präparat und zog vorsichtshalber die Pfoten zurück.
 
 „Miau. Solange sie in ihrem Gefäß bleiben, dürfen sie dort gern ihre Arbeit verrichten.“
 
@@ -71,7 +67,7 @@ Die Bakterien nutzen die natürlichen Zucker des Gemüses und bilden daraus Milc
 
 Die zunehmende Säure hemmt das Wachstum vieler unerwünschter Mikroorganismen und trägt dazu bei, das Gemüse haltbar zu machen.
 
-Connie betrachtete ein Glas frisch angesetzten Sauerkrauts.
+![Alchemie der Fermentation](../../../pic/chronic/lactation/mittelalterlicheanleitungzumfermentieren.png)
 
 „Dann ist unser Gärgefäß wie ein kleines Land, in dem sich die Bewohner verändern, während die Zeit vergeht.“
 
@@ -93,7 +89,7 @@ Man begann, Mikroorganismen voneinander zu unterscheiden, ihre Stoffwechselwege 
 
 So wurde aus der über Generationen weitergegebenen Erfahrung ein wissenschaftlich untersuchbares Handwerk.
 
-### Als Nahrung zur Wissenschaft wurde
+### Als die Nahrung zur Wissenschaft wurde
 
 Mit der Industrialisierung veränderte sich auch die Herstellung von Lebensmitteln.
 
@@ -119,7 +115,7 @@ Dort lag der Kohl unter seiner Lake. Kleine Bläschen stiegen auf, und ein frisc
 
 „Nun wissen wir also, wer dort arbeitet“, sagte Connie. „Doch die Menschen haben diese Kunst schon lange vor der Entdeckung der kleinen Wesen beherrscht.“
 
-Katze setzte sich neben das Gefäß und schnurrte.
+![Katze schaut nach den Wesen](../../../pic/chronic/lactation/fermentationslabormitkatzeundsauerkraut.png)
 
 „Miau. Vielleicht haben die Menschen zuerst gelernt, mit der Natur zu arbeiten. Und erst viel später gelernt, ihr dabei zuzusehen.“
 
@@ -139,7 +135,7 @@ Wir begegnen einem Handwerk, das über Generationen weitergegeben wurde. Einer K
 
 Die Geschichte der Fermentation erzählt damit auch die Geschichte der Menschen selbst: von ihrer Suche nach Nahrung, ihrem Umgang mit den Jahreszeiten, ihren Handelswegen, ihren Entdeckungen und ihrem Wissensdurst.
 
-Connie nahm ein kleines Stück Kohl und probierte.
+![Connie und Katze probieren allerlei Kohl](../../../pic/chronic/lactation/mittelalterlichefermentationsverkostungimkloster.png)
 
 „Katze, vielleicht sollten wir nie vergessen, wie viel Geschichte in einem einzigen Glas stecken kann.“
 
