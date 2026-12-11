@@ -287,7 +287,7 @@ Aktuell `44rem` Text plus `2 × (9.5rem + 1.5rem)`, also `@container (max-width:
 
 ## Wissensseite
 
-Alle Wissenseinträge eines Kapitels stehen gebündelt auf `/kapitel/<kapitel>/wissen/`. Zusätzlich hat jeder Eintrag eine eigene Seite `/kapitel/<kapitel>/wissen/<info>/` mit vollständigem Text, `Article`-JSON-LD und passenden Rezepten. Die Sammelseite verlinkt jeden Eintrag über „Eigene Seite", die alten `id`-Anker bleiben erhalten. Der Pfad entsteht über `infoPath(info)` in `src/lib/chapters.ts`; die Route ist `src/pages/kapitel/[chapter]/wissen/[info].astro`. Beide Seiten sind über die Kapitelnavigation erreichbar.
+Alle Wissenseinträge eines Kapitels stehen gebündelt auf `/kapitel/<kapitel>/wissen/`. Zusätzlich hat jeder Eintrag eine eigene Seite `/kapitel/<kapitel>/wissen/<info>/` mit vollständigem Text, `Article`-JSON-LD und passenden Rezepten. Die Sammelseite verlinkt nicht auf die Detailseiten, die alten `id`-Anker bleiben erhalten. Der Pfad entsteht über `infoPath(info)` in `src/lib/chapters.ts`; die Route ist `src/pages/kapitel/[chapter]/wissen/[info].astro`. Die Sammelseite ist über die Kapitelnavigation erreichbar, die Detailseiten über die Wissenskarten der Rezeptseiten.
 
 Aufbau: Breadcrumbs, Überschrift mit Anzahlen, Sprungmarken-Navigation zu allen Gruppen, pro Gruppe ein `<section>`, pro Eintrag ein `<article>` mit `id={info.id}`. Gruppen-IDs erhalten das Präfix `gruppe-`, damit sie sich nicht mit einer `info.id` überschneiden. Ab 961 px steht die Sprungmarken-Navigation als klebende Seitenspalte rechts neben den Gruppen; darunter steht sie wieder als Block über dem Inhalt.
 

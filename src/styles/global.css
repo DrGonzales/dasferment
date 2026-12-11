@@ -2137,12 +2137,6 @@ img {
 	height: auto;
 }
 
-.knowledge-entry__detail {
-	display: inline-block;
-	margin-top: 1rem;
-	font-size: 0.9rem;
-}
-
 .knowledge-entry__section p {
 	max-width: 44rem;
 	margin: 0.6rem 0 0;
