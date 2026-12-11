@@ -374,7 +374,7 @@ Ein Konzept für die Erzeugung der Motive mit einem lokal betriebenen KI-Modell 
 | `src/pic/chapters/` | `lactation.png`, `gingerbug.png` | quadratisch | Kapitelblatt in Website, Buch und EPUB |
 | `src/pic/actors/<kapitel>/` | `connie.png`, `katze.png` je Kapitel | 1024 × 1536 | Portrait im Ratschlag |
 | `src/pic/smallactors/<kapitel>/` | 18 Motive, je Kapitel neun | 640 × 640 | Portrait auf der Wissensseite, Motiv in der Chronik |
-| `src/pic/chronic/<kapitel>/` | Chronik-Illustrationen, referenziert aus dem Chronik-Markdown; Dateinamen ASCII und kleingeschrieben | 1024 × 512 | Chronik in Website, Buch und EPUB |
+| `src/pic/chronic/<kapitel>/` | Chronik-Illustrationen, referenziert aus dem Chronik-Markdown; Dateinamen ASCII und kleingeschrieben | 1024 × 512, Schlussbild 1024 × 683 | Chronik in Website, Buch und EPUB |
 | `src/pic/categories/` | 36 Dateien, eine je Kategorie-Slug; genutzt werden die 24 Kategorien ab `MIN_CATEGORY_RECIPES` | 1254 × 1254 | Kachel auf `/kategorien/` |
 | `src/pic/icons/` | `buch.png`, `pdf.png`, `epub.png` | 1254 × 1254, 1293 × 1217, 1254 × 1254 | Kopfbild und einziges Motiv der Download-Karten auf `/buch/` |
 | `src/pic/cover/` | `front.png`, `back.png` (Einband), `print.png` (Druckfassung) | 1055 × 1491, 1308 × 945 | Einband im EPUB |

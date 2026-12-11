@@ -463,12 +463,12 @@ Reihenfolge nach `PagedPolyfill.preview()`, alles ohne zweiten Umbruch:
 | Seitengröße | MediaBox 154,18 × 215,9 mm, TrimBox 148 × 210 mm bei 3 mm Versatz |
 | Rezeptseiten | 55 Bildseiten und 57 Textseiten. Jede Bildseite steht auf Recto, der Text beginnt auf der Rückseite; längere Rezepte laufen auf einer Folgeseite weiter, die Leerseiten 6, 92 und 136 richten das nächste Bild wieder nach rechts aus |
 | Lesezeichen | 136, darunter Kapitel, Rezepte, Wissensgruppen und Einträge sowie Chronik und ihre Zeitalter. Das Inhaltsverzeichnis nennt 134 Sprungmarken |
-| Dateigröße | 54,6 MB bei 1024 px Bildbreite und JPEG 80. Die siebzehn Chronik-Illustrationen liegen als verlustfreies PNG im PDF, weil sie aus dem Markdown kommen und dort kein Format gerufen wird |
+| Dateigröße | 56,4 MB bei 1024 px Bildbreite und JPEG 80. Die achtzehn Chronik-Illustrationen liegen als verlustfreies PNG im PDF, weil sie aus dem Markdown kommen und dort kein Format gerufen wird |
 | Rezeptbild | füllt die ganze Seite: 154 × 216 mm inklusive 3 mm Beschnitt, `object-fit: cover` schneidet von der 2:3-Quelle oben und unten je rund 7,5 mm ab |
 | Rezeptüberschrift | nur `codex_titel`, Kategorien als Kicker darüber, kein sachlicher `titel` im Buch |
 | Transparenz | 24 `smask`-Einträge in `pdfimages -list`: die Wissensmotive und die drei Chronik-Motive 7, 8 und 9. Die Rezeptbilder sind deckend und haben keinen |
 | Kolumnentitel | 87 von 196 Seiten: alle Text-, Wissens- und Chronikseiten, keine Bildseite, Titelseite ohne Randinhalt. Auf Chronikseiten steht der Titel des Zeitalters, auf Wissensseiten der der Gruppe – nicht mehr der des letzten Rezepts |
-| Chronik | Seiten 110 bis 130, hinter dem Wissen des ersten Kapitels. Kopf mit Titel und Ornament, dann Einleitung, drei Zeitalter und Nachwort. Jedes Zeitalter beginnt auf einer neuen Seite und trägt sein Motiv (192 px, PNG) über der Überschrift. Die siebzehn Illustrationen stehen mittig in Satzspiegelbreite, 1024 × 512 bei rund 222 dpi |
+| Chronik | Seiten 110 bis 130, hinter dem Wissen des ersten Kapitels. Kopf mit Titel und Ornament, dann Einleitung, drei Zeitalter und Nachwort. Jedes Zeitalter beginnt auf einer neuen Seite und trägt sein Motiv (192 px, PNG) über der Überschrift. Die achtzehn Illustrationen stehen mittig in Satzspiegelbreite, 1024 px breit bei rund 222 dpi, die Motive im Verhältnis 2:1, das Schlussbild 3:2 |
 | Offen | Erster CI-Lauf. Wissen beginnt je Kapitel nach den Rezepten, die Chronik nach dem Wissen; jede Gruppe und jedes Zeitalter startet auf einer neuen Seite |
 
 ### Prüfstand des letzten Laufs

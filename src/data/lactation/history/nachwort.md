@@ -17,3 +17,5 @@ So möge der Leser nicht allein die Rezepte dieses Buches nachbereiten, sondern 
 Denn wer ein Ferment ansetzt, führt nicht nur ein Rezept aus.
 
 Er setzt eine Geschichte fort.
+
+![Connie und Katze schauen in die Zukunft](../../../pic/chronic/lactation/schlussatz.png)
