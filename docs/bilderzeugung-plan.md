@@ -216,6 +216,7 @@ Die Website selbst wird nicht angefasst. Es gibt keine neue Abhängigkeit in `pa
 5. Kontaktbogen je Gruppe: Stil, Palette und Figuren konsistent.
 6. `npm run build` baut weiterhin fehlerfrei; `npm run make:pdf` und `npm run check:book` sowie `npm run make:epub` und `npm run check:epub` laufen durch.
 7. Repo-Größe im Blick: 365 MB heute. Rohbilder bleiben außerhalb des Git; fertige Dateien werden nicht unnötig vergrößert.
+8. Enthält ein Motiv trotz Vorgabe eingebettete Schrift – etwa einen in Fraktur gerenderten Titel –, wird sie vor der Freigabe auf Tippfehler, Umlaute und Lesbarkeit geprüft. Fehlerhafte Schrift ist ein Ausschussgrund, weil sie im Bild nicht mehr korrigierbar ist.
 
 ## 9. Phasen
 

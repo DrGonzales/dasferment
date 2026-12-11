@@ -272,7 +272,7 @@ Zwei symmetrische Außenspalten halten den Text trotz Portrait mittig:
 .recipe-advisor__portrait {
 	grid-column: 1;
 	justify-self: end;
-	width: clamp(4.85rem, 8.4vw, 8.6rem);
+	width: clamp(5.2rem, 9vw, 9.5rem);
 	aspect-ratio: 2 / 3;
 }
 ```
@@ -283,7 +283,7 @@ Reicht der Platz nicht mehr, schaltet eine Container-Query auf eine Spalte mit `
 max-width des Textes + 2 × (Breite des Portraits + Gap)
 ```
 
-Aktuell `34rem` Text plus `2 × (8.6rem + 1.5rem)`, also `@container (max-width: 55rem)`. Wird das Portrait vergrößert, muss die Schwelle mitwachsen, sonst wird der Textblock aus der Mitte geschoben. Ein reines `flex-wrap` reicht nicht, weil Text und Portrait dann als Gruppe zentriert würden.
+Aktuell `44rem` Text plus `2 × (9.5rem + 1.5rem)`, also `@container (max-width: 66rem)`. Das Zitat steht linksbündig in der Mitte, die Überschrift bleibt zentriert. Wird das Portrait vergrößert, muss die Schwelle mitwachsen, sonst wird der Textblock aus der Mitte geschoben. Ein reines `flex-wrap` reicht nicht, weil Text und Portrait dann als Gruppe zentriert würden.
 
 ## Wissensseite
 
@@ -350,7 +350,8 @@ Mittelalterliches Kochbuch auf Pergament: Pergament, warme Naturfarben, dunkle T
 * Farben und Abstände kommen aus den Custom Properties am Anfang von `global.css`. Keine Hexwerte inline im Template.
 * Keine festen Pixelbreiten für Layout und Typografie, dafür `clamp()`.
 * Es darf niemals horizontales Scrollen entstehen.
-* Rezeptlayout: auf Desktop Rezeptinformationen links und Rezeptbild rechts, auf kleinen Bildschirmen einspaltig, das Bild darf oberhalb stehen.
+* Rezeptlayout: auf Desktop Rezeptinformationen links und Rezeptbild rechts, auf kleinen Bildschirmen einspaltig, das Bild darf oberhalb stehen. Die Bildspalte ist auf 24 rem begrenzt, damit unter kurzen Einleitungen kein Leerraum entsteht.
+* Zutaten und Arbeitsschritte eines Rezepts stehen bei mindestens 17 px, Kapitälchen-, Kategorie- und Bildunterschrift-Labels bei mindestens 12 px. Kleiner Text erreicht gegen jeden Pergamentton mindestens 4,5:1 Kontrast; `--gold` bleibt Linien und Ornamenten vorbehalten.
 * Kodex-Bereich und Rezeptdaten werden visuell getrennt, nicht vermischt.
 * Keine dekorativen Bilder, die Layout oder Lesefluss stören.
 
@@ -399,7 +400,8 @@ Am Ende jeder Rezeptseite stehen drei verwandte Blätter in `.recipe-related`, n
 
 * Auswahl über `relatedRecipes()` aus `src/lib/recipes.ts`: geteilte `tags`, das Ober-Tag `Gemüse` zählt nicht, sonst hängt hinter jedem Blatt dasselbe Blatt. Bei Gleichstand entscheidet `titel` alphabetisch — die Reihenfolge ist fest und nicht zufällig.
 * Alle 55 Rezepte haben verwandte Blätter. Fehlen sie dennoch, bleibt die Sektion aus, statt leere Links zu zeigen.
-* Der Link zeigt `codex_titel` und darunter den sachlichen `titel` als Fließtext, kein `aria-label` — der sichtbare Text ist der zugängliche Name. Das `aria-label` der Karte war entbehrlich, weil Kodex- und Rezepttitel ohnehin im Linktext stehen; Lighthouse meldete es als `label-content-name-mismatch`, weil es den sichtbaren Text „Rezept öffnen" nicht enthielt.
+* Der Link zeigt den sachlichen `titel` als führende Zeile und darunter den `codex_titel` klein und kursiv, kein `aria-label` — der sichtbare Text ist der zugängliche Name. Das `aria-label` der Karte war entbehrlich, weil Kodex- und Rezepttitel ohnehin im Linktext stehen; Lighthouse meldete es als `label-content-name-mismatch`, weil es den sichtbaren Text „Rezept öffnen" nicht enthielt.
+* Die Wissenskarten unter „Mehr dazu“ nutzen dieselben Rollen: `info.titel` führt, das Kategorie-Label steht klein darunter. Jede Karte trägt zusätzlich ein rein dekoratives Ornament aus `infoKategorieOrnament()`, das für Screenreader ausgeblendet ist und nicht in den Linknamen fällt.
 
 ### Kategorieseite
 
@@ -465,7 +467,7 @@ Weitere Regeln:
 
 * `title` bleibt unter etwa 60 Zeichen, die Meta Description unter 155. Läuft ein Rezept-Titel darüber, entfällt der Markenzusatz `| Das Ferment`, weil die Marke ohnehin in `WebSite` steht.
 * Die Meta Description einer Rezeptseite ist `recipeDescription()`: sachlicher `titel`, danach die Kodex-Einleitung, am Wortende gekürzt. Ein eigenes Verfassen von Beschreibungen für Rezepte gibt es nicht.
-* Der sachliche `titel` ist die `<h1>` der Rezeptseite. Der `codex_titel` steht darunter als `.recipe-intro__codex-title` und behält die große Kodex-Typografie. Damit trägt die Überschrift den Suchbegriff, ohne die Gestaltung zu ändern. Buch und EPUB behalten ihre eigene Überschrift.
+* Der sachliche `titel` ist die große, visuell führende `<h1>` der Rezeptseite. Der `codex_titel` steht darunter als kursive, kleinere Unterzeile. Damit trägt die Überschrift den Suchbegriff und die Rangfolge ist eindeutig. Buch und EPUB behalten ihre eigene Überschrift.
 * Die Chronik-Seite setzt `<title>` und `og:title` aus dem Chronik-Titel, nicht aus dem Kapiteltitel, und nimmt die Meta-Beschreibung aus `beschreibung` im Frontmatter. Der Markenzusatz entfällt, sobald der Titel dadurch über etwa 60 Zeichen wüchse.
 * Die Tags der Rezeptseite verlinken ihre Kategorieseiten über `categorySlug()`. Tags in `RecipeCard.astro` bleiben Text, weil die Karte von einem einzigen Anker umschlossen ist und ein zweiter Anker darin ungültiges HTML ergäbe.
 * Die Fehlerseite steht auf `noindex` und taucht nicht in der Sitemap auf. Die Sitemap-Integration schließt sie von selbst aus, weil sie kein Verzeichnis-Routenblatt ist; nach einem Build einmal nachsehen.

@@ -9,7 +9,8 @@ Die Rezeptseite SHALL das Bild auf breiten Bildschirmen rechts neben dem Text ze
 #### Scenario: Wechsel der Bildschirmbreite
 
 - **WHEN** die Bildschirmbreite von Desktop auf Smartphone sinkt
-- **THEN** wandert das Rezeptbild über den Text und der Text bleibt vollständig lesbar
+- **THEN** wandert das Rezeptbild unter den Kopfbereich und vor Zutaten und Zubereitung
+- **AND** bleibt der Text vollständig lesbar
 
 #### Scenario: Kopfbereich auf breitem Bildschirm
 

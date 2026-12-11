@@ -47,10 +47,26 @@ const KATEGORIE_LABELS: Record<string, string> = {
 	zutaten: 'Zutaten',
 };
 
+const KATEGORIE_ORNAMENTE: Record<string, string> = {
+	ausruestung: '❖',
+	grundlagen: '✦',
+	hygiene: '❧',
+	kontrolle: '✥',
+	lagerung: '❦',
+	probleme: '✤',
+	salz: '✱',
+	textur: '◆',
+	zutaten: '◈',
+};
+
 export function infoKategorieLabel(slug: string): string {
 	const label = KATEGORIE_LABELS[slug];
 	if (label) return label;
 	return slug.charAt(0).toLocaleUpperCase('de') + slug.slice(1).replaceAll('-', ' ');
+}
+
+export function infoKategorieOrnament(slug: string): string {
+	return KATEGORIE_ORNAMENTE[slug] ?? '✦';
 }
 
 export function codexText(codex?: string, plain?: string): string {

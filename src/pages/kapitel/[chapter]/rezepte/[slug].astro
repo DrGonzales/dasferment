@@ -16,7 +16,11 @@ import {
 	recipePath,
 	type Chapter,
 } from "../../../../lib/chapters";
-import { infoKategorieLabel, relatedInfos } from "../../../../lib/infos";
+import {
+	infoKategorieLabel,
+	infoKategorieOrnament,
+	relatedInfos,
+} from "../../../../lib/infos";
 import { landingsForSaison } from "../../../../lib/landingPages";
 import { imageForRecipe } from "../../../../lib/pageImages";
 import {
@@ -227,7 +231,7 @@ const breadcrumbTrail = [
 										src={image}
 										alt={recipeImageAlt(recipe)}
 										widths={[320, 480, 640, 780, 1024]}
-										sizes="(max-width: 488px) calc(100vw - 40px), 28rem"
+										sizes="(max-width: 488px) calc(100vw - 40px), 24rem"
 										quality={78}
 										loading="eager"
 										fetchpriority="high"
@@ -295,7 +299,7 @@ const breadcrumbTrail = [
 											src={advisorImage}
 											alt={`${recipe.ratgeber.sprecher} in der Schreibkammer`}
 											widths={[160, 320, 480]}
-											sizes="(max-width: 780px) 5.5rem, 8rem"
+											sizes="(max-width: 780px) 6rem, 9.5rem"
 											quality={80}
 											loading="lazy"
 											decoding="async"
@@ -343,10 +347,18 @@ const breadcrumbTrail = [
 								{wissen.map((info) => (
 									<li>
 										<a href={withBase(infoPath(info))}>
-											<span class="recipe-related__codex">
+											<span
+												class="recipe-related__mark"
+												aria-hidden="true"
+											>
+												{infoKategorieOrnament(
+													info.kategorie,
+												)}
+											</span>
+											<span class="recipe-related__title">
 												{info.titel}
 											</span>
-											<span class="recipe-related__plain">
+											<span class="recipe-related__subtitle">
 												{infoKategorieLabel(
 													info.kategorie,
 												)}
@@ -400,11 +412,11 @@ const breadcrumbTrail = [
 														/>
 													)}
 												</div>
-												<span class="recipe-related__codex">
-													{entry.codex_titel}
-												</span>
-												<span class="recipe-related__plain">
+												<span class="recipe-related__title">
 													{entry.titel}
+												</span>
+												<span class="recipe-related__subtitle">
+													{entry.codex_titel}
 												</span>
 											</a>
 										</li>

@@ -4,7 +4,7 @@
 
 ### Requirement: Lesbarkeit vor Dekoration
 
-Die Website SHALL einen ausreichenden Kontrast und eine gut lesbare Fließtext-Schrift sicherstellen; Ornamente dürfen den Lesefluss nicht stören. Zutaten und Arbeitsschritte eines Rezepts MUST mindestens 17 Pixel groß sein, kleine Kapitälchen-, Kategorie- und Bildunterschrift-Labels mindestens 12 Pixel. Jeder Fließtext und jedes Label MUST die WCAG-AA-Schwelle von 4,5:1 zum Untergrund erreichen.
+Die Website SHALL einen ausreichenden Kontrast und eine gut lesbare Fließtext-Schrift sicherstellen; Ornamente dürfen den Lesefluss nicht stören. Auf der Rezeptseite MUST Zutaten und Arbeitsschritte mindestens 17 Pixel groß sein, ihre Kapitälchen-, Kategorie- und Bildunterschrift-Labels mindestens 12 Pixel. Jeder Fließtext und jedes Label der Rezeptseite MUST die WCAG-AA-Schwelle von 4,5:1 zum Untergrund erreichen.
 
 #### Scenario: Langer Rezepttext
 

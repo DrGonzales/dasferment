@@ -1,7 +1,7 @@
 :root {
 	--ink: #2b2118;
 	--ink-soft: #665140;
-	--ink-faint: #6d5843;
+	--ink-faint: #5f4a35;
 	--paper: #f1e4c3;
 	--paper-light: #f7eed8;
 	--paper-deep: #e5d2a8;
@@ -402,7 +402,7 @@ img {
 .section-heading__kicker {
 	margin: 0 0 0.8rem;
 	color: var(--rust);
-	font-size: 0.7rem;
+	font-size: 0.75rem;
 	font-weight: 700;
 	letter-spacing: 0.2em;
 	text-transform: uppercase;
@@ -883,7 +883,7 @@ img {
 	gap: 0.55rem;
 	margin: 0 auto clamp(2.2rem, 5vw, 4.5rem);
 	color: var(--ink-faint);
-	font-size: 0.72rem;
+	font-size: 0.75rem;
 	letter-spacing: 0.05em;
 }
 
@@ -907,9 +907,9 @@ img {
 
 .recipe-intro {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(20rem, 28rem);
+	grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
 	gap: clamp(2.5rem, 7vw, 7rem);
-	align-items: stretch;
+	align-items: start;
 	padding: clamp(1.5rem, 4vw, 3.5rem) 0;
 }
 
@@ -929,7 +929,7 @@ img {
 	margin: 0 0 1.35rem;
 	color: var(--rust);
 	font-family: var(--display);
-	font-size: 0.7rem;
+	font-size: 0.75rem;
 	font-variant: small-caps;
 	font-weight: 700;
 	letter-spacing: 0.18em;
@@ -947,24 +947,25 @@ img {
 .recipe-intro h1 {
 	max-width: 42rem;
 	margin: 1.1rem 0 0;
-	color: var(--ink-soft);
+	color: var(--ink);
 	font-family: var(--display);
-	font-size: clamp(0.95rem, 1.3vw, 1.12rem);
-	font-style: italic;
-	letter-spacing: 0.02em;
-	line-height: 1.4;
+	font-size: clamp(1.7rem, 3vw, 2.6rem);
+	font-weight: 400;
+	letter-spacing: 0.01em;
+	line-height: 1.06;
+	overflow-wrap: anywhere;
 }
 
 .recipe-intro__codex-title {
-	border-top: 1px solid rgba(74, 52, 36, 0.16);
-	border-bottom: 1px solid rgba(74, 52, 36, 0.16);
 	max-width: 42rem;
 	margin: 0.75rem 0 0;
+	color: var(--ink-soft);
 	font-family: var(--display);
-	font-size: clamp(1.3rem, 2.4vw, 2.4rem);
+	font-size: clamp(1rem, 1.4vw, 1.2rem);
+	font-style: italic;
 	font-weight: 400;
 	letter-spacing: 0.01em;
-	line-height: 1.04;
+	line-height: 1.4;
 	overflow-wrap: anywhere;
 }
 
@@ -989,8 +990,8 @@ img {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.8rem;
-	margin-top: auto;
-	padding-top: clamp(1.6rem, 3vw, 2.5rem);
+	margin-top: clamp(1.4rem, 3vw, 2rem);
+	padding-top: 0;
 }
 
 /* Chips unter der Kategorien-Mindestzahl werden als `span` ohne Link gerendert. */
@@ -1000,7 +1001,7 @@ img {
 	border-bottom: 1px solid rgba(83, 96, 68, 0.45);
 	color: var(--moss);
 	font-family: var(--display);
-	font-size: 0.67rem;
+	font-size: 0.75rem;
 	font-variant: small-caps;
 	font-weight: 700;
 	letter-spacing: 0.14em;
@@ -1020,7 +1021,7 @@ img {
 }
 
 .recipe-intro__image figure {
-	width: min(100%, 28rem);
+	width: min(100%, 24rem);
 	margin: 0 auto;
 }
 
@@ -1039,7 +1040,7 @@ img {
 	margin-top: 0.75rem;
 	color: var(--ink-faint);
 	font-family: var(--display);
-	font-size: 0.64rem;
+	font-size: 0.75rem;
 	font-style: italic;
 	letter-spacing: 0.08em;
 	line-height: 1.4;
@@ -1123,7 +1124,7 @@ img {
 	padding: 0.65rem 0 0.65rem 1.2rem;
 	border-bottom: 1px solid rgba(74, 52, 36, 0.14);
 	color: var(--ink-soft);
-	font-size: 0.95rem;
+	font-size: clamp(1.0625rem, 0.35vw + 1rem, 1.15rem);
 	line-height: 1.5;
 }
 
@@ -1146,7 +1147,7 @@ img {
 	position: relative;
 	padding: 0 0 1.3rem 3.3rem;
 	color: var(--ink-soft);
-	font-size: 1rem;
+	font-size: clamp(1.0625rem, 0.4vw + 1rem, 1.2rem);
 	line-height: 1.7;
 	counter-increment: recipe-step;
 }
@@ -1211,7 +1212,7 @@ img {
 .recipe-advisor__portrait {
 	grid-column: 1;
 	justify-self: end;
-	width: clamp(4.85rem, 8.4vw, 8.6rem);
+	width: clamp(5.2rem, 9vw, 9.5rem);
 	aspect-ratio: 2 / 3;
 	margin: 0;
 }
@@ -1227,7 +1228,7 @@ img {
 	grid-column: 2;
 	justify-self: center;
 	min-width: 0;
-	max-width: 34rem;
+	max-width: 44rem;
 }
 
 .recipe-advisor blockquote {
@@ -1237,9 +1238,10 @@ img {
 	font-size: clamp(1.1rem, 2vw, 1.45rem);
 	font-style: italic;
 	line-height: 1.65;
+	text-align: left;
 }
 
-@container (max-width: 55rem) {
+@container (max-width: 66rem) {
 	.recipe-advisor__content {
 		grid-template-columns: minmax(0, 1fr);
 		justify-items: center;
@@ -1248,6 +1250,7 @@ img {
 	.recipe-advisor__portrait {
 		grid-column: 1;
 		grid-row: 1;
+		justify-self: center;
 	}
 
 	.recipe-advisor__text {
@@ -1314,15 +1317,24 @@ img {
 	transform: translateY(-2px);
 }
 
-.recipe-related__codex {
+.recipe-related__mark {
+	align-self: flex-start;
+	color: var(--gold);
+	font-family: var(--display);
+	font-size: 1.05rem;
+	line-height: 1;
+}
+
+.recipe-related__title {
 	font-family: var(--display);
 	font-size: clamp(1.02rem, 1.5vw, 1.2rem);
 	letter-spacing: 0.01em;
 	line-height: 1.2;
+	overflow-wrap: anywhere;
 }
 
-.recipe-related__list a:hover .recipe-related__codex,
-.recipe-related__list a:focus-visible .recipe-related__codex {
+.recipe-related__list a:hover .recipe-related__title,
+.recipe-related__list a:focus-visible .recipe-related__title {
 	color: var(--rust);
 }
 
@@ -1370,10 +1382,13 @@ img {
 		linear-gradient(135deg, var(--moss), #7b825c);
 }
 
-.recipe-related__plain {
+.recipe-related__subtitle {
 	color: var(--ink-faint);
-	font-size: 0.78rem;
+	font-family: var(--display);
+	font-size: clamp(0.85rem, 1vw, 0.95rem);
+	font-style: italic;
 	line-height: 1.4;
+	overflow-wrap: anywhere;
 }
 
 .site-footer__back {
@@ -1414,11 +1429,7 @@ img {
 
 	.breadcrumbs {
 		margin-bottom: 2rem;
-		font-size: 0.66rem;
-	}
-
-	.recipe-intro__codex-title {
-		font-size: clamp(1.22rem, 6.5vw, 2.1rem);
+		font-size: 0.75rem;
 	}
 
 	.recipe-intro__image img,
